@@ -1,0 +1,639 @@
+%\index{\footnote{}}
+\chapter{Introduction}%\label{Introduction}
+
+Medical image segmentation is a crucial application in medical imaging, involving the division of an image into meaningful
+regions to identify structures like organs or abnormalities. This technique is extensively utilized in diagnosis and treatment
+planning, where accurate segmentation assists doctors in analyzing medical scans more effectively. Traditional segmentation 
+methods, typically implemented on general-purpose processors such as \ac{CPU}s and \ac{GPU}s, frequently fall short 
+of real-time performance requirements due to their significant computational demands.
+
+To overcome these limitations, hardware acceleration using \ac{FPGA} presents a compelling 
+alternative\cite{xiong_mri-based_2021}. \ac{FPGA}s are reconfigurable hardware devices that facilitate efficient parallel processing, making them particularly 
+well-suited for operations demanding both high speed and energy efficiency. This project focuses on optimizing the U-Net architecture, 
+a deep learning model specifically designed for image segmentation, for efficient execution on an \ac{FPGA}. The U-Net model, characterized 
+by its encoder-decoder structure with skip connections, is adept at preserving vital details during the segmentation process.
+
+By leveraging \ac{FPGA}-based acceleration, the system aims to substantially improve processing speed and energy efficiency while sustaining 
+high segmentation accuracy. The outcomes of this approach will include detailed insights into \ac{FPGA} resource utilization, along with performance 
+comparisons against \ac{GPU} and \ac{CPU}-based systems, highlighting the advantages of \ac{FPGA} implementation in terms of speed, power consumption, and hardware 
+efficiency. The proposed solution's effectiveness will be rigorously evaluated using standard medical imaging datasets.
+
+\section{Background}
+Medical image segmentation identifies organs, tissues, and abnormalities in Xrays, \ac{MRI}s,
+and \ac{CT} scans. Traditionally manual, it has been shifted to automated techniques using
+deep learning models such as \ac{CNN}s and U-Nets, which are accurate but computationally 
+intensive\cite{yang_stride-based_2020}. Hardware accelerators, including \ac{GPU}s and 
+\ac{FPGA}s, are instrumental in enhancing computational speed and efficiency. 
+\ac{FPGA}s, in particular, demonstrate superior performance in real-time processing and offer significant 
+power efficiency, making them exceptionally well-suited for portable and embedded medical devices. 
+Current research and development efforts are heavily focused on creating lightweight deep learning models 
+and implementing advanced optimization techniques. These efforts aim to achieve an optimal balance between 
+segmentation accuracy and resource utilization, thereby facilitating faster and more reliable diagnostic 
+capabilities in medical imaging.
+
+\subsection{Medical Image Segmentation}
+Medical image segmentation is the process of partitioning an image into meaningful regions to highlight 
+sections such as organs, tissues, and abnormalities\cite{imageSegmentation}. This technique is widely used for tumor detection, 
+organ delineation, and disease diagnosis, helping the medical professional to make accurate evaluations.
+
+Before the advancement of automated segmentation techniques, medical professionals relied heavily on manual 
+inspection of medical images such as X-rays, \ac{MRI}s, and \ac{CT} scans. It is dependent on experience and visual 
+cues. This method was time-consuming, prone to human error, and highly dependent on the expertise of the 
+individual performing the analysis. Automating this process through advanced segmentation techniques 
+significantly enhances precision, reduces human fatigue, and ensures consistent results. With automated 
+segmentation techniques, traditional segmentation methods often struggle with noise, variations in intensity, 
+and complex anatomical structures, leading to the adoption of more advanced machine learning-based techniques.
+
+The acceleration of medical image segmentation is crucial for real-time diagnostics and treatment planning. 
+In a clinical setting, delays in processing medical images can impact decision-making, particularly in 
+critical cases such as stroke detection or tumor identification. Faster segmentation enables reducing the 
+time required for diagnosis.
+
+\subsection{Role of Machine Learning in Medical Image Segmentation}
+Machine learning, particularly deep learning, has revolutionized medical image segmentation by offering 
+improved accuracy and automation. \ac{CNN}s, U-Net, and \ac{FCN}s are widely used 
+architectures for segmenting medical images and these models can enable precise segmentation of complex 
+structures\cite{xu_advances_2024}. The introduction of transformer-based architectures and hybrid models further 
+enhances segmentation accuracy and generalization across different imaging modalities\cite{khan_transformers_2023}
+\cite{dosovitskiy_image_2021}. Despite their effectiveness, 
+these models are computationally expensive, requiring substantial processing power, memory and energy which 
+limits their real-time applicability, especially in resource-constrained environments. Recent trends in 
+medical image segmentation focus on developing systems that maintain high accuracy while being less 
+resource-intensive. Researchers are exploring lightweight deep learning models, quantization techniques, 
+and hardware-friendly optimizations to reduce power consumption and memory footprint without compromising
+segmentation performance\cite{al-ali_novel_2020}.
+
+\subsection{Hardware Acceleration for Medical Image Segmentation}
+While software optimization can improve the efficiency of image segmentation, there are fundamental 
+limitations that hardware acceleration overcomes. Even with optimized software, deep learning-based 
+image segmentation models require significant processing power, which \ac{CPU}s struggle to handle. Hardware 
+accelerators provide dedicated parallel processing capabilities, improving computational efficiency and 
+enabling real-time processing of medical images. Medical image segmentation involves intensive mathematical 
+computations, including convolution operations, tensor manipulations, and matrix multiplications.
+These tasks are highly parallel in nature and benefit greatly from specialized hardware. Traditional 
+\ac{CPU}-based processing is often insufficient for handling largescale medical imaging datasets in real-time, 
+leading to delays that can impact clinical decision-making. To address this, specialized hardware is 
+employed to accelerate computations. The main types of hardware accelerators used for medical image 
+segmentation
+include:
+
+\begin{itemize}
+	\item Graphics Processing Units (\acs{GPU}s)
+	\item Field Programmable Gate Arrays (\acs{FPGA}s)
+	\item Application-Specific Integrated Circuits (\acs{ASIC}s)
+	\item Tensor Processing Units (\acs{TPU}s)
+\end{itemize}
+
+
+\subsection{FPGA Based Hardware Acceleration}
+\ac{FPGA}s are increasingly being adopted for medical image segmentation due to their ability to provide 
+real-time processing, high efficiency, and hardware-level customization. Unlike \ac{GPU}s, which are 
+general-purpose accelerators with high power consumption, \ac{FPGA}s can be specifically tailored to 
+execute image segmentation algorithms with optimized performance and significantly lower power 
+consumption, making them suitable for edge computing applications in portable medical imaging devices. 
+While \ac{GPU}s offer higher peak performance (e.g., 10 TFLOPS) compared to \ac{FPGA}s (<1 TFLOPS) for large-scale 
+computing tasks, their high energy consumption limits their use in power-constrained environments and edge devices, where \ac{GPU} 
+performance is often greatly 
+sacrificed.
+
+\ac{FPGA}s, in contrast, offer advantages beyond just data parallelism, including pipeline parallelism, 
+which gives them a natural advantage in latency for pipelined computing tasks. Furthermore, \ac{FPGA}s possess 
+larger on-chip memory capacity than \ac{GPU}s, which is crucial for reducing latency and power consumption by 
+minimizing costly external memory accesses to \ac{DDR}. This larger on-chip cache reduces the memory bottleneck 
+caused by external memory reading and the power consumption and cost associated with high-memory bandwidth. 
+The flexibility and reconfigurability of \ac{FPGA}s allow for the processing of arbitrary precision data, unlike 
+\ac{GPU}s whose data processing is limited by their development platform. While \ac{ASIC}s offer the highest 
+throughput, lowest latency, and lowest power consumption, with 5-10 times 
+the computational acceleration of \ac{FPGA}s, their high research and development costs, long cycles, and 
+inability for dynamic logical adjustment make them less flexible for the evolving nature of deep learning 
+algorithms. \ac{FPGA}-based image segmentation thus bridges the gap between high-performance \ac{GPU}s and 
+ultra-efficient \acs{ASIC}s by offering a unique combination of customization, low-power operation, and 
+high-speed solutions, with the added benefit of reconfigurable logic that can be updated in milliseconds, 
+making them a promising choice for real-time and adaptable medical imaging applications\cite{wang_review_2022}.
+
+\section{Problem Statement}
+The growing reliance on clinical imaging for diagnosis and treatment demands realtime
+processing to support clinical decision making. Tasks like image segmentation are
+computationally time-consuming and must have high accuracy. Traditional software
+deployments via \ac{CPU}s or \ac{GPU}s typically cannot deliver the required speed, energy
+efficiency, and scalability. These systems have high latency, high power, and low
+accessibility, especially in low-resource settings.
+
+To address these challenges, this project proposes an \ac{FPGA}-accelerated approach
+to real-time medical image segmentation focusing on optimized U-net architecture
+for segmenting brain tumors in \ac{MRI} scans. \ac{FPGA}s offer parallel processing, power
+efficiency, and programmability, which are very well-suited for accelerating tasks such
+as the segmentation of brain tumors in real-time.
+
+\section{Objectives and Scope}
+
+\subsection{Objectives}
+The primary objective of this project is to develop an \ac{FPGA}-accelerated system for
+real-time medical image segmentation, focusing on the deployment of an optimized
+U-Net architecture for brain tumor segmentation in \ac{MRI} scans. To achieve this, the
+project is structured around the following specific objectives:
+\begin{itemize}
+	\item To implement and optimize the U-Net architecture for \ac{FPGA} deployment, ensuring
+			efficient resource utilization while maintaining segmentation accuracy.
+	\item To develop a hardware-software co-design approach that leverages \ac{FPGA}’s parallel
+			processing capabilities for efficient segmentation.
+	\item To optimize hardware performance using pipelining, which allows multiple stages
+			of processing improving throughput and reducing latency.
+	\item To evaluate the system’s segmentation accuracy, processing speed, and energy
+			efficiency using standard medical imaging datasets.
+	\item To compare the \ac{FPGA}-based solution with traditional \ac{CPU} and \ac{GPU} implementations
+			in terms of computational performance and power consumption.
+	\item To develop a functional prototype demonstrating real-time medical image segmentation
+			and validating the feasibility of \ac{FPGA}-based acceleration in clinical
+			applications.
+\end{itemize}
+
+\subsection{Scope}
+The project focuses on implementing a real-time medical image segmentation system
+optimized for \ac{FPGA} deployment. It involves developing a U-Net-based deep
+learning model, which will be modified using techniques such as quantization and
+pruning to enhance its suitability for \ac{FPGA} implementation. Hardware acceleration
+will be achieved using \ac{HDL}, targeting \ac{FPGA} platform which is Xilinx Kintex-7 KC705 development board, 
+ensuring efficient utilization of hardware
+resources. The segmentation performance will be validated using standard medical
+imaging datasets, particularly the \ac{BRATS} dataset,
+which consists of \ac{MRI} scans with tumor annotations. To assess the efficiency of
+the proposed system, it will be bench-marked against \ac{CPU} and \ac{GPU}-based implementations,
+evaluating key metrics such as processing time, accuracy, and energy
+consumption. Additionally, \ac{FPGA} memory and computational limitations will be
+carefully considered to ensure an optimal balance between performance and hardware
+constraints, making the implementation practical for real-world deployment. By addressing
+these aspects, the project aims to bridge the gap between high-performance
+computing and medical imaging, enabling efficient, low-latency, and energy-efficient
+segmentation for real-time clinical applications.
+
+\section{Literature Review}
+
+\subsection{U-net Architecture for Medical Image Segmentation}
+
+The segmentation of brain tumors using deep learning models has become a centerpiece of medical 
+imaging research, establishing state-of-the-art benchmarks such as the BraTS Challenge\cite{mehta_qu-brats_2022}. The 
+foundational architecture for biomedical image segmentation is the U-Net, originally presented by 
+Ronneberger et al\cite{ronneberger_u-net_2015}. This symmetric encoder-decoder architecture incorporating skip connections 
+has become the standard for biomedical segmentation tasks. The U-Net comprises a contracting path 
+for capturing contextual information and a symmetrically expanding path for precise localization, 
+making it particularly well-suited for tasks such as brain tumor segmentation on \ac{MRI} scans. 
+The skip connections between corresponding encoder and decoder layers preserve spatial information 
+that would otherwise be lost during downsampling, enabling the network to effectively extract and 
+segment features even with limited training data which is a critical advantage in medical imaging 
+where annotated datasets are often limited\cite{ronneberger_u-net_2015}.
+
+The U-Net has demonstrated success across various medical imaging domains beyond brain tumor segmentation, 
+including segmentation of neuronal structures in \ac{EM} images and cell tracking in light 
+microscopy. Its effectiveness stems from its ability to handle high-resolution images while remaining 
+robust to variations in image appearance, such as deformations and gray value fluctuations\cite{azad_medical_2022}. This 
+combination of precise localization capability and contextual awareness through its modular encoder-decoder 
+design has established U-Net as the cornerstone architecture for biomedical image segmentation.
+
+\subsection{Dimensional Approaches: 2D, 3D, and 2.5D Architectures}
+Building upon the foundational \ac{2D} U-Net, researchers have explored extensions to volumetric medical 
+imaging data. The \ac{2D} approach was extended to three dimensions\cite{ourselin_3d_2016}, \cite{mittal_survey_2021}, with architectures 
+like V-Net, 
+enabling direct processing of volumetric data through \ac{3D} convolutions. However, the significant 
+computational cost associated with \ac{3D} models has led to the development of \ac{2.5D} approaches as a 
+practical compromise \cite{kumar_flexible_2024}. These methods, provide local volumetric 
+information by stacking adjacent \ac{2D} slices into the channel dimension of a \ac{2D} network, offering 
+contextual awareness across slices while maintaining the computational efficiency of \ac{2D} operations. 
+This approach represents a strategic balance between the full volumetric context of \ac{3D} methods and 
+the computational efficiency required for practical deployment. The investigation of performance 
+trade-offs between highly optimized \ac{2D} and \ac{2.5D} approaches is particularly relevant when considering 
+hardware deployment constraints, where computational complexity directly impacts feasibility and real-time 
+performance capabilities.
+
+\subsection{Comparison with Alternative Segmentation Architectures}
+While U-Net has achieved widespread adoption in medical image segmentation, alternative architectures 
+have been explored for similar tasks. \ac{FCN}s pioneered end-to-end 
+learning for pixel-wise segmentation without fully connected layers, enabling efficient dense prediction 
+tasks. However, \ac{FCN}s lack skip connections, significantly reducing spatial information preservation and 
+making them less effective for high-resolution segmentation compared to U-Net\cite{ronneberger_u-net_2015}.
+ResNet-based models\cite{he_deep_2015}
+leverage residual connections to train deeper networks by mitigating vanishing gradient problems, 
+providing strong feature extraction capabilities. Nevertheless, these architectures are not inherently 
+designed for segmentation and require additional decoder paths, increasing implementation complexity and 
+resource utilization\cite{he_deep_2015}. More recently, Transformer-based models\cite{dosovitskiy_image_2021}\cite{khan_transformers_2023} 
+have emerged, offering the ability 
+to capture long-range dependencies with high flexibility and adaptability. However, their computational 
+intensity, requirement for large datasets, and quadratic complexity in attention mechanisms make them 
+unsuitable for real-time \ac{FPGA} deployment\cite{dosovitskiy_image_2021}. The U-Net's balance of segmentation accuracy, architectural 
+modularity, and hardware compatibility continues to establish it as the preferred choice for 
+resource-constrained medical imaging applications.
+
+\subsection{Optimization Techniques for U-net Models}
+Extensive research has focused on enhancing U-Net performance through various optimization strategies 
+and architectural modifications have proven particularly effective in improving performance. 
+Yousef et al\cite{yousef_u-net-based_2023} investigated several U-Net variants for brain \ac{MRI} segmentation, including \ac{3D} U-Net, 
+Attention U-Net, and R2 Attention U-Net. Attention mechanisms demonstrated substantial improvements by 
+suppressing irrelevant background features while emphasizing anatomically relevant structures. The R2 
+Attention U-Net, incorporating recurrent residual learning, further enhanced the model's ability to learn 
+complex spatial features, achieving improved Dice scores and reduced Hausdorff distances\cite{yousef_u-net-based_2023}.
+
+Lilhore et al\cite{kumar_lilhore_precise_2024} introduced a hybrid U-Net model incorporating MobileNet-V3 as a feature extractor to 
+enhance segmentation efficiency while reducing computational requirements. Applied to skin cancer 
+segmentation with \ac{PCA} and Bayesian Optimization for hyperparameter 
+selection, this approach achieved 98.86\% accuracy. By replacing standard U-Net encoders with lightweight 
+MobileNet-based encoders, the model demonstrated that architectural efficiency and segmentation performance 
+need not be mutually exclusive\cite{kumar_lilhore_precise_2024}. Similarly, Astono et al\cite{astono_optimisation_2020} integrated \ac{ASPP} with U-Net to exploit multi-scale contextual information through dilated convolutions. 
+This modification increased the model's capability to segment complex structures with varying object 
+sizes and discover long-range dependencies, achieving a 2.6\% improvement in Dice score\cite{astono_optimisation_2020}.
+
+Hyperparameter optimization has emerged as a crucial factor in maximizing U-Net performance. 
+Popat et al\cite{popat_ga-based_2020} employed \ac{GA}-based optimization for retinal blood vessel 
+segmentation, automating network configuration selection while maintaining high accuracies with 
+reduced computational costs. This evolutionary approach outperformed manual architecture tuning, 
+establishing the viability of automated optimization strategies for deep learning models in medical 
+imaging applications\cite{popat_ga-based_2020}.
+
+Loss function refinements have contributed significantly to training stability and segmentation accuracy. 
+Astono et al\cite{astono_optimisation_2020} demonstrated that hybrid loss functions combining Dice Loss, Cross-Entropy Loss, and 
+Focal Loss achieve more stable training with higher segmentation accuracy, particularly for imbalanced 
+datasets. Dice Loss improves overlap accuracy between predicted and ground truth segmentations, 
+Cross-Entropy stabilizes classification learning, and Focal Loss specifically addresses 
+difficult-to-classify pixels by down-weighting easy examples\cite{astono_optimisation_2020}. Ayalew et al\cite{ayalew_modified_2021} examined 
+regularization techniques including dropout, batch normalization, and evolving normalization layers 
+to improve training stability and reduce overfitting. Their study demonstrated that placing batch 
+normalization before activation functions accelerates convergence and improves model robustness. 
+Additionally, weighted Dice Loss enhanced segmentation accuracy in datasets with imbalanced class 
+distributions\cite{ayalew_modified_2021}.
+
+Alquran et al. \cite{alquran_improved_2024} conducted a systematic investigation into multiple U-Net variants by 
+modifying key architectural components such as kernel size, number of feature channels, dropout ratio, 
+activation functions, and pooling mechanisms. Their findings highlight that even small adjustments to these 
+parameters can lead to significant segmentation performance gains. The final enhanced U-Net variant demonstrated substantial improvements, 
+achieving a Dice similarity coefficient of 90.2\% and outperforming several baseline models and comparable 
+U-Net implementations. This study reinforces the importance of architectural fine-tuning in achieving 
+high-precision tumor delineation while maintaining computational efficiency, making the optimized model 
+suitable for real-time clinical applications.
+
+\subsection{Hardware-Aware Optimization and FPGA Deployment}
+The U-Net architecture's inherent parallelism and modular structure make it particularly well-suited for 
+\ac{FPGA} deployment\cite{ronneberger_u-net_2015}. The encoder-decoder structure with skip connections can be efficiently implemented 
+to achieve real-time performance through parallel processing on \ac{FPGA} hardware. \ac{FPGA}s offer several 
+significant advantages over traditional \ac{CPU}s and \ac{GPU}s for computationally intensive tasks like image 
+segmentation, particularly in terms of energy efficiency and latency\cite{azad_medical_2022}. The parallel processing 
+capabilities of \ac{FPGA}s can accelerate U-Net's convolutional layers—the primary computational 
+bottleneck—achieving the high throughput and low latency essential for real-time medical image 
+segmentation applications\cite{azad_medical_2022}.
+Design principles for efficient \ac{CNN}s on \ac{FPGA}s, as explored by Modiboyina et al\cite{modiboyina_lightweight_2025}, emphasize the importance 
+of regular, streaming dataflows that enable efficient hardware utilization. These principles favor the 
+computational structure of \ac{2D} convolutions over the memory-intensive demands of \ac{3D} operations, directly 
+influencing architectural choices in hardware-software co-design. The translation of segmentation models 
+to power-efficient, low-latency hardware platforms like \ac{FPGA}s requires careful consideration of 
+computational patterns, memory access characteristics, and resource utilization\cite{modiboyina_lightweight_2025}.
+For migration to low-power edge deployment scenarios, Modiboyina et al\cite{modiboyina_lightweight_2025} optimized U-Net using 
+quantization-based pruning with 4-bit quantized weights, achieving 90.31\% and 94.1\% \ac{IoU} for segmentation tasks while significantly reducing memory footprint. Their 
+shift-based U-Net accelerator replaced conventional multiplication operations with shift operations, 
+reducing power consumption by 3.5× and area by 35\%. A zero-weight detection mechanism further 
+improved efficiency by eliminating redundant computations involving zero-valued weights. 
+These hardware-aware optimizations demonstrate the viability of U-Net deployment on \ac{FPGA}s and 
+low-power edge devices while maintaining segmentation performance\cite{modiboyina_lightweight_2025}.
+
+\subsection{Hardware Acceleration and FPGA-Based Acceleration Approaches}
+The computational intensity and memory bandwidth requirements of \ac{CNN}s have driven extensive research 
+into specialized hardware accelerators that can achieve real-time performance with acceptable power 
+consumption. Hardware acceleration platforms span multiple technologies including \ac{CPU}s, \ac{GPU}s, \ac{ASIC}s, 
+and \ac{FPGA}s, each offering distinct trade-offs in terms of flexibility, performance, power efficiency, 
+and development cost\cite{neiso_fpga-based_2024}\cite{chen_implementation_2023}. \ac{FPGA}s have emerged as a 
+compelling platform for \ac{CNN} acceleration due to their 
+reconfigurability, energy efficiency, and balance between performance and flexibility compared to 
+\ac{GPU}s and \ac{ASIC}s. \ac{FPGA}s offer inherent parallelism through their programmable logic fabric, enabling 
+custom dataflow architectures optimized for the specific computational patterns of CNNs. The development 
+cycle for \ac{FPGA}-based accelerators is significantly shorter than \ac{ASIC} alternatives, while providing superior 
+energy efficiency compared to \ac{GPU} implementations for inference workloads.
+
+Khalil et al.\cite{khalil_hardware_2024} proposed an \ac{FPGA}-based hardware acceleration scheme that restructures U-Net 
+operations into specialized processing elements designed for parallel convolution, batch normalization, and 
+activation computation. By integrating shift-register–based sliding windows and dedicated multipliers for 
+convolution, their design significantly reduces computational overhead compared to traditional \ac{GPU} execution. 
+The architecture further incorporates fixed-point arithmetic and efficient memory allocation to minimize 
+resource utilization while preserving segmentation accuracy. Experimental evaluations demonstrated that the 
+proposed \ac{FPGA} implementation operates at only 5.375 W with low latency and a throughput of 368 Hz.
+
+Research in \ac{FPGA}-based \ac{CNN} acceleration has explored multiple approaches to reduce computational 
+complexity while maintaining accuracy. Yang et al.\cite{yang_stride-based_2020} proposed a \ac{SCDM} that 
+enables uniform computational units to process diverse convolution 
+shapes by reforming different kernel sizes and strides into identical patterns. Their \ac{WHD} fuses F(4,3) and F(4,2) Winograd 
+units to achieve complementary performance 
+advantages, demonstrating 34.08\% to 55.41\% operation reduction across six \ac{CNN} models including AlexNet, 
+VGG16, and ResNet50. The approach addresses the limitation that conventional Winograd and \ac{FFT} acceleration 
+algorithms typically support only 1-stride convolutions, extending flexibility to large-stride operations 
+while maintaining hardware uniformity.
+Kala and Nalesh\cite{kala_efficient_2020} developed a unified Winograd-GEMM architecture that performs both Winograd 
+minimal filtering and general matrix multiplication using the same processing element arrays, eliminating 
+the resource inefficiency of maintaining separate computational units. Their blocked matrix multiplication 
+scheme achieved 383 GOPS throughput at 200 MHz on Xilinx Virtex-7 \ac{FPGA} for ResNet-18, utilizing 99.6\% of 
+available \ac{BRAM} while consuming only 39.8\% of \ac{DSP} blocks. The architecture addresses the 
+precision-performance trade-off inherent in Winograd implementations by adaptively selecting tile 
+sizes (F(2,3) through F(6,3)) based on BRAM constraints and computational requirements for different 
+network layers.
+
+The selection between direct convolution, \ac{FFT}-based methods, and Winograd algorithms significantly 
+impacts accelerator efficiency. Zhang et al.\cite{zhang_fpga-based_2020} implemented YOLOv2 on Xilinx ZCU102 
+achieving peak performance of 289 GOPS at 300 MHz through dynamic fixed-point quantization (16-bit) 
+with multiple scaling factors, reducing off-chip memory access by combining convolutional and pooling 
+operations. Their reconfigurable architecture employs \ac{AXI}4 bus integration with ARM processing system, 
+enabling runtime configuration for different \ac{CNN} layer parameters while maintaining full pipeline 
+execution across data acquisition, transformation, processing, and writeback stages.
+Liu et al.\cite{liu_fast_2020} demonstrated \ac{FPGA} acceleration of level set algorithms for medical image 
+segmentation, achieving 10.7× speedup compared to \ac{CPU} implementation with 2.2W power consumption. 
+Their architecture employed task-level parallel processing, image splitting techniques, and 
+fully-pipelined processing stages, illustrating that \ac{FPGA}-based approaches can effectively handle 
+traditional image processing algorithms alongside deep learning methods without requiring extensive 
+training datasets—a critical advantage for medical applications where annotated data is scarce.
+
+Quantization techniques play a crucial role in \ac{FPGA} implementations by reducing memory footprint 
+and computational requirements while maintaining acceptable accuracy. Zhang et al.\cite{zhang_fpga-based_2020} and Zhao 
+et al.\cite{zhao_linear_2020} employed 
+dynamic fixed-point quantization with shared scaling factors per feature map and convolution kernel, 
+requiring only shift operations to incorporate scaling factors in multiplication operations. This 
+approach contrasts with static fixed-point representation by adapting precision to data characteristics, 
+minimizing quantization loss while enabling efficient hardware implementation.
+
+Vardhana et al.\cite{vardhana_convolutional_2018} explored low-power edge detection architectures using both CMOS and 
+domino logic implementations at 180nm technology, demonstrating that hardware acceleration of preprocessing 
+operations (edge detection using Sobel and Prewitt operators) can significantly reduce computational latency
+before \ac{CNN}-based disease diagnosis. Their co-simulation approach combining MATLAB \ac{GUI} for image 
+acquisition and Verilog-based hardware processing cores establishes a practical framework for 
+integrating traditional image processing with deep learning pipelines in biomedical applications.
+
+Efficient memory hierarchy design and data reuse strategies are critical for maximizing \ac{FPGA} accelerator 
+performance while minimizing off-chip memory bandwidth. Yang et al.\cite{yang_stride-based_2020} identified that \ac{FFT}-based 
+convolutions perform optimally when input and filter sizes match, while Winograd algorithms excel for small 
+filter sizes (3×3, 5×5) with unit stride—characteristics prevalent in modern architectures like MobileNet, 
+ShuffleNet, and YOLO. Their \ac{AEM} and \ac{MCM} provide 
+analytical frameworks for selecting optimal acceleration algorithms based on hardware constraints, 
+computational requirements, and precision tolerance.
+
+Zhang et al.\cite{zhang_fpga-based_2020} implemented blocking strategies with ping-pong buffer designs 
+to achieve full pipeline operation, hiding \ac{DDR} access latency through line buffer mechanisms that overlap 
+format conversion time with memory access time. Their data access pattern based on sliding cube 
+computations processes Th×Tw×Tc input blocks with Tf×Tc×K×K weight blocks to generate Th×Tw×Tf 
+output blocks, enabling systematic bandwidth optimization through controlled data movement.
+
+Reconfigurable architectures that support multiple \ac{CNN} models through runtime configuration have become 
+increasingly important as network architectures evolve rapidly. Zhang et al.\cite{zhang_fpga-based_2020} developed an 
+ARM+\ac{FPGA} heterogeneous system where the ARM processor handles task scheduling and network control while 
+the \ac{FPGA} accelerator performs compute-intensive operations. The \ac{AXI}4-Lite interface enables configuration 
+signal transmission, while \ac{AXI}4-HP bus facilitates high-bandwidth data movement between \ac{DDR} memory and 
+on-chip buffers, demonstrating effective hardware-software co-design for flexible \ac{CNN} deployment.
+
+Kala and Nalesh\cite{kala_efficient_2020} emphasized the importance of unified architectures that 
+eliminate redundant processing elements, noting that conventional implementations dedicate separate 
+\ac{PE}s for Winograd convolutions (small filters, unit stride) and GEMM operations (large filters, multi-stride), 
+resulting in poor resource utilization. Their unified approach achieves full \ac{PE} array utilization across 
+all layer types by incorporating \ac{DTU}, filter transform units (off-line), and 
+\ac{OTU} that can be bypassed when performing direct GEMM operations.
+
+\subsection{Gaps in Literature}
+Some gaps in deep learning based medical image segmentation research and hardware
+acceleration remain despite extensive research on medical image segmentation
+using deep learning and hardware acceleration. Additionally, very little work exists
+on energy efficient \ac{FPGA} implementation of real-time medical image segmentation.
+Studies exist that optimized U-Net for \ac{FPGA}s with their main focus on lowering
+the latency and throughput without taking all aspects into account, namely power
+constraints, which are necessary for the adoption of portable and embedded medical
+applications.
+
+The second gap is applying existing \ac{FPGA} accelerated segmentation models to
+the diverse medical imaging modalities. Brain tumour segmentation in particular
+has received a lot of attention mentioning most of the research is based on \ac{MRI} and
+there is some attention given to other critical applications such as Ultrasound and
+\ac{CT}-based segmentation. Several image quality and resolution variations along with
+modality specific challenges remain unexplored in terms of optimizations relevant in
+image space.
+
+Additionally, there are very few standardized evaluation frameworks by which
+\ac{FPGA} and other numerous alternatives such as \ac{CPU} and \ac{GPU} can be benchmarked,
+and existing studies primarily compare \ac{FPGA}s against \ac{CPU} and \ac{GPU} alternatives.
+As is with any benchmark, choosing dataset preprocessing, hardware configuration,
+and performance metrics, makes it difficult to make a uniform benchmark, which
+prevents fair comparisons of \ac{FPGA} efficiency across different research works.
+In addition, most deep learning models are compressed for deployment to deep
+learning models in \ac{FPGA}; this is done using techniques such as quantization and
+pruning. However, that has not been widely investigated for the impact on segmentation
+accuracy on real-world clinical settings. Further investigation is needed on an
+area of performance trade-offs that do not compromise diagnostic reliability.
+Furthermore, the integration of \ac{FPGA}-accelerated medical systems with real-time
+medical systems is in the early stages. Existing literature on \ac{FPGA} acceleration
+has shown benefits, but lacks practical implementation challenges, such as ones of
+seamless hardware-software integration or real-time data streaming. This gap needs
+to be bridged to take the \ac{FPGA}-based segmentation advances to deployable clinical
+solutions.
+\section{Methodology}
+\subsection{Research Design}
+The methodology for this study follows a structured approach to developing and optimizing
+a U-Net model for medical image segmentation on an \ac{FPGA} platform. The
+first step involves conducting a literature review and implementing a baseline U-Net
+model to establish a foundation for comparison. This includes reviewing academic
+papers and existing implementations of U-Net to understand their architectures and
+performance metrics on \ac{CPU} and \ac{GPU} platforms. A baseline U-Net model is then
+developed using Python with either TensorFlow or PyTorch, incorporating standard
+layers such as convolutional, pooling, and upsampling, along with activation functions
+like \ac{ReLU}. The model is trained on the \ac{BRATS} dataset
+for brain tumour segmentation and validated using standard metric, Dice Coefficient. Once trained, its performance is evaluated
+based on inference speed, latency, and energy consumption on \ac{CPU} and \ac{GPU}
+platforms, which serve as benchmarks for future comparisons.
+Following the establishment of the baseline model, the next phase focuses on optimizing
+the U-Net architecture for \ac{FPGA} implementation using Verilog. Data flow inside the hardware accelerator can be designed
+with the \ac{AXI} stream where data comes in and goes
+out as a stream. Parallelism is exploited by designing convolutional layers that take
+advantage of the \ac{FPGA}’s parallel processing capabilities, utilizing techniques such as
+pipelining and loop unrolling to maximize throughput. To further enhance efficiency,
+memory bandwidth usage is reduced through data reuse and tiling strategies, minimizing
+data movement between memory and processing units. Additionally, weight
+and activation quantization is applied, where floating-point values are converted to
+lower precision, such as 8-bit fixed-point, to optimize \ac{FPGA} resource utilization while
+maintaining acceptable segmentation accuracy.
+
+A hardware-software co-design approach is then implemented to partition the
+U-Net model between the \ac{FPGA} and a \ac{CPU}, ensuring optimal performance. Computationally
+intensive tasks such as convolutions are offloaded to the \ac{FPGA}, while pre-processing and post-processing tasks, including data 
+loading and normalization,
+remain on the \ac{CPU}. Efficient communication interfaces are designed to enable seamless
+data transfer between the \ac{FPGA} and \ac{CPU} using mechanisms such as \ac{PCIe} or \ac{DMA}, ensuring
+low-latency and high-throughput communication. The hardware and software components
+are then integrated into a unified system, which is tested for functionality
+and overall performance. Moreover, it is proposed to implement driver-level software
+to get the maximum performance in controlling the hardware accelerator.
+For the system architecture, the proposed architecture, using the
+Xilinx Kintex 7 series, consists of programmable logic directly connected to memory
+via an \ac{AXI} interconnect. In this design, the host \ac{PC} interfaces with the FPGA over
+a PCIe connection, enabling high-speed data transfer.
+
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 1/meth1.png}
+        \end{center}
+        \caption{System Architecture}
+        \label{fig:sysArc}
+\end{figure}
+
+
+Once the \ac{FPGA}-optimized U-Net model is developed, it undergoes validation and
+testing to assess its accuracy and efficiency. The model is trained and validated on the
+\ac{BRATS} dataset using the same metrics as the baseline model, ensuring consistency in
+evaluation. Segmentation accuracy is then compared to the baseline implementation
+to analyze any trade-offs between accuracy and performance introduced by \ac{FPGA}
+optimization. Performance metrics such as throughput, latency, and energy consumption
+are also measured to determine the efficiency of the \ac{FPGA} implementation
+compared to \ac{CPU} and \ac{GPU} alternatives.
+To highlight the advantages and trade-offs of \ac{FPGA} acceleration, a direct comparison
+is made between the \ac{FPGA} implementation and equivalent \ac{CPU} and \ac{GPU}
+implementations in terms of power. Additionally, segmentation accuracy is compared
+across all platforms using metrics like the Dice coefficient and \ac{IoU}, with an emphasis
+on evaluating the impact of \ac{FPGA} optimizations, such as quantization, on the overall accuracy of the model.
+Finally, a functional prototype of the \ac{FPGA}-based segmentation system is developed
+for real-world application. The \ac{FPGA}-accelerated U-Net model is integrated
+with \ac{CPU}-based pre-processing and post-processing components to ensure seamless
+operation. A user-friendly interface is designed to facilitate input and output handling,
+allowing users to upload \ac{MRI} scans and view segmented images efficiently.
+This final step ensures that the system is not only optimized for performance but is
+also practical and accessible for medical imaging applications. Figure 1.2 shows the
+flowchart illustrating the overall \ac{FPGA}-based hardware optimization workflow.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    every node/.style={rectangle, draw=black, rounded corners=5pt,
+                       text width=7cm, align=center, minimum height=1.2cm,
+                       fill=blue!20}
+]
+
+\node (n1) {Studying existing U-net architectures and implementing a baseline U-net};
+
+\node (n2) [below of=n1] {Training, validating and establishing performance benchmark};
+
+\node (n3) [below of=n2] {Translate the U-net to hardware compatible model for \ac{FPGA} implementation};
+
+\node (n4) [below of=n3] {Optimize the model for hardware by leveraging parallel processing, quantization and pruning};
+
+\node (n5) [below of=n4] {Implement the hardware--software co-design};
+
+\node (n6) [below of=n5] {Validation and testing for accuracy, throughput, latency and energy efficiency};
+
+\node (n7) [below of=n6] {Prototype development};
+
+% Arrows
+\draw[->, thick] (n1) -- (n2);
+\draw[->, thick] (n2) -- (n3);
+\draw[->, thick] (n3) -- (n4);
+\draw[->, thick] (n4) -- (n5);
+\draw[->, thick] (n5) -- (n6);
+\draw[->, thick] (n6) -- (n7);
+
+\end{tikzpicture}
+\caption{FPGA-Based Hardware Optimization Workflow}
+\end{figure}
+
+
+\subsection{Data Collection}
+Highly accurate and precisely annotated medical imaging datasets are key factors
+in the effectiveness of the proposed medical image segmentation system utilizing an
+\ac{FPGA} accelerated solution. For this study, the dataset will be trained, validated and
+evaluated by using publicly available dataset.
+The primary dataset to use is the \ac{BRATS}, because of its extensive annotations of
+brain tumour regions on \ac{MRI} scans. This dataset includes T1-weighted, T2-weighted,
+FLAIR, and post-contrast T1 \ac{MRI} sequences, each providing complementary structural
+details essential for accurate segmentation. It is curated and expert lablled, with
+tumour regions being labelled to ensure the high quality of ground truth segmentation
+masks for model training and evaluation.
+Further, pre processing steps would include intensity standardization, skull stripping,
+and normalization to keep the same across various \ac{MRI} sequences. We will split
+the dataset into training, validation and test subsets, which results in a balanced representation
+for modelling performance measurement.
+Supplementary datasets from other medical imaging challenges or repositories as
+example the Medical Segmentation Decathlon will be taken into account to validate
+the generalizability of the FPGA accelerated segmentation approach if necessary.
+
+\section{Time Plan and Resources Required}
+
+\subsection{Timeline}
+The work plan spans nine months and includes the responsibility of the people for each milestone, as shown in Figure \ref{fig:Timeplan}. 
+The legend of Table \ref{tab:Milestones} regarding contributions is as follows.
+
+\begin{figure}
+    \centering
+    \rotatebox{90}{%
+        \includegraphics[width=0.98\textheight]{Images/Chapter 1/G_Chart.png}
+    }
+    \caption{Time Plan}
+    \label{fig:Timeplan}
+\end{figure}
+
+\begin{enumerate}
+  \item C - Pathirana P. M. C. N. V.
+  \item I - Deshapriya H. D. I. J. A
+  \item S - Saimirthan A. T.
+  \item Y - Karunanayake K. O. Y. N.
+ \end{enumerate}
+
+\begin{table}[h]
+    \centering
+    \caption{Personal Contributions for Milestones}
+    \label{tab:Milestones}
+    \renewcommand{\arraystretch}{1.1}
+    \small % Reduces text size of the table
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Milestone} & \textbf{Contributions} \\
+        \hline
+        Project Selection & All \\
+        \hline
+        Literature Review on Image Segmentation and Hardware Acceleration & All \\
+        \hline
+        Study U-Net architectures and {FPGA} acceleration techniques & All \\
+        \hline
+        Project Proposal Preparation & All \\
+        \hline
+        Hardware-Software Strategy Development & I \\
+        \hline
+        Algorithm Development & S, Y \\
+        \hline
+        Hardware Implementation & C \\
+        \hline
+        System Integration and Testing & All \\
+        \hline
+        Performance Evaluation and Optimization & All \\
+        \hline
+        Final Prototype Development & All \\
+        \hline
+        Documentation and Report Writing & All \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+
+\subsection{Resource Required}
+The successful implementation of this project requires a combination of hardware, software, and dataset resources to develop, test, 
+and validate the \ac{FPGA}-accelerated medical image segmentation system.
+
+\begin{enumerate}
+  \item Hardware Resources
+            \begin{enumerate}
+  		 \item \ac{FPGA} Development Board : Xilinx Kintex-7 KC705 FPGA development board will be used for hardware acceleration.
+  		 \item Benchmarking Setup : Equipment and tools to compare \ac{FPGA} performance with \ac{CPU}/\ac{GPU} implementations in terms of speed, accuracy, and power consumption including host \ac{PC}.
+  		 \item Peripheral Devices : Necessary accessories including power supplies, and storage devices for handling large medical datasets.		
+  		\end{enumerate}
+  \item Software Resources
+  		\begin{enumerate}
+  		 \item Hardware Design Tools : Tools like Xilinx Vivado and Xilinx Software Development Kit \ac{SDK} will be used for implementing and optimizing the \ac{FPGA} design.
+  		 \item Deep Learning Frameworks : TensorFlow or PyTorch will be used to train, optimize, and convert the U-Net model for FPGA deployment.
+  		 \item Medical Image Processing Tools : MATLAB, Python libraries (e.g., OpenCV, SimpleITK), and medical image processing software will be used for dataset pre-processing and post-processing.		
+  		\end{enumerate}
+ \item Dataset Resources
+  		\begin{enumerate}
+  		 \item Publicly Available Medical Imaging Datasets : The \ac{BRATS} dataset, which consists of annotated \ac{MRI} scans, will be used for training, testing, and validating the model.	
+  		\end{enumerate}
+ \end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% END OF FILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

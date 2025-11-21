@@ -1,0 +1,45 @@
+\chapter{Conclusion}\label{cha:conclusion}
+\subsection{U-net Model Implementation}
+This research presents a comprehensive investigation of U-Net architectures for brain tumor segmentation, comparing baseline \ac{2D}, 
+advanced \ac{2D}, and \ac{2.5D} approaches, culminating in a complete \ac{FPGA}-based hardware accelerator implementation. Our findings demonstrate 
+that a computationally efficient \ac{2D} U-Net, when supported by sophisticated preprocessing including modality-specific percentile normalization 
+and tumor signal enhancement, achieves superior performance compared to architecturally complex \ac{2.5D} alternatives. 
+
+The Advanced \ac{2D} model's 
+success with reduced input dimensionality (3 channels versus 9) validates a data-centric development paradigm where preprocessing sophistication 
+eliminates the need for complex architecture, directly translating to substantial hardware benefits including 66\% reduction in memory bandwidth, 
+simplified convolution engines, and faster inference times. The complete hardware accelerator, implemented using modular encoder and decoder blocks 
+with integrated max-pooling and up-convolution operations, streaming \ac{AXI} interfaces, and centralized control logic, demonstrates the practical 
+feasibility of deploying high-accuracy medical image segmentation on resource-constrained \ac{FPGA} platforms. 
+
+This work establishes that clinical-grade 
+\ac{AI} performance can be achieved through co-optimization of data preparation, network architecture, and hardware design, providing a foundation for 
+embedded, real-time segmentation systems suitable for point-of-care and resource-limited clinical settings where the combination of accuracy, 
+efficiency, and deployability is essential for translating research advances into tangible patient benefit.
+
+\subsection{Hardware Implementation}
+The described hardware architecture successfully realizes the FPGA-based accelerator for the U-Net model. Key to this architecture is 
+its hierarchical and systematic composition. The U-Net architecture is decomposed in the primitive fundamental units including 
+Convolution 3x3, \ac{ReLU}, Maxpool and Up-sampling. Then combined them together to form a reusable Encoder and Decoder Block modules 
+which facilitates the complete U-shaped network.
+
+Further, the system includes a well-balanced division of work force between Programmable Logic \ac{PL} and \ac{PS} 
+Programmable logic is dedicated to pipelined data flow inside the hardware blocks while the \ac{PS} facilitates the system management, 
+host communication and data transfer.
+
+In summary, this hardware architecture presents a robust and efficient implementation of the U-Net model. Its modular design, 
+streaming dataflow and system-level control logic work together to create an accelerator capable of delivering the high-performance 
+inference required for real-time medical image segmentation.
+
+
+\subsection{Hardware Software Co-design Strategy}
+The hardware-software co-design strategy is the critical unit which translates the computational modules into a functional controllable system. 
+This establishes a robust strategy to bridge the host \ac{PC} and the \ac{FPGA} accelerator through software interfaces. This includes \ac{AXI} 
+Memory-Mapped to Stream controllers, \ac{AXI} Stream to Memory-Mapped controllers, \ac{AXI} Lite control interface, \ac{DMA} - \ac{PCIe} Bridge 
+and Memory Interface Generator. The deliberate choice of a streaming data paradigm (\ac{AXI} Stream) for inter-module communication facilitates 
+pipelined hardware implementation which is ideal for a hardware accelerator while eliminating memory bottlenecks and overhead associated with 
+memory mapped designs for on-chip data movement. This maximizes the throughput and minimizes the latency.
+
+The modular computational blocks (Encoders/Decoders) define what is computed, while the co-design controllers define how data is moved and the 
+process is controlled. The combination results in a robust accelerator where high-throughput computation, efficient data movement, and simple 
+software control are seamlessly integrated, fulfilling the requirements for a high-performance, deployable medical imaging solution.

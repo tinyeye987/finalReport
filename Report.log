@@ -1,0 +1,1214 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2025.8.7)  21 NOV 2025 08:01
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**"c:/Users/chool/OneDrive/Desktop/FYP/Report Template/Report Template/Report.tex"
+(c:/Users/chool/OneDrive/Desktop/FYP/Report Template/Report Template/Report.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+(C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2023/05/17 v1.4n Standard LaTeX document class
+(C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@chapter=\count188
+\c@section=\count189
+\c@subsection=\count190
+\c@subsubsection=\count191
+\c@paragraph=\count192
+\c@subparagraph=\count193
+\c@figure=\count194
+\c@table=\count195
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen141
+\Gin@req@width=\dimen142
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen143
+\captionmargin=\dimen144
+\caption@leftmargin=\dimen145
+\caption@rightmargin=\dimen146
+\caption@width=\dimen147
+\caption@indent=\dimen148
+\caption@parindent=\dimen149
+\caption@hangindent=\dimen150
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count196
+\c@continuedfloat=\count197
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count198
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count199
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip50
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen151
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen152
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count266
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count267
+\leftroot@=\count268
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count269
+\DOTSCASE@=\count270
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box51
+\strutbox@=\box52
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen153
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count271
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count272
+\dotsspace@=\muskip16
+\c@parentequation=\count273
+\dspbrk@lvl=\count274
+\tag@help=\toks19
+\row@=\count275
+\column@=\count276
+\maxfields@=\count277
+\andhelp@=\toks20
+\eqnshift@=\dimen154
+\alignsep@=\dimen155
+\tagshift@=\dimen156
+\tagwidth@=\dimen157
+\totwidth@=\dimen158
+\lineht@=\dimen159
+\@envbody=\toks21
+\multlinegap=\skip51
+\multlinetaggap=\skip52
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count278
+\lst@gtempboxa=\box53
+\lst@token=\toks23
+\lst@length=\count279
+\lst@currlwidth=\dimen160
+\lst@column=\count280
+\lst@pos=\count281
+\lst@lostspace=\dimen161
+\lst@width=\dimen162
+\lst@newlines=\count282
+\lst@lineno=\count283
+\lst@maxwidth=\dimen163
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count284
+\lst@skipnumbers=\count285
+\lst@framebox=\box54
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
+\c@tracingmulticols=\count286
+\mult@box=\box55
+\multicol@leftmargin=\dimen164
+\c@unbalance=\count287
+\c@collectmore=\count288
+\doublecol@number=\count289
+\multicoltolerance=\count290
+\multicolpretolerance=\count291
+\full@width=\dimen165
+\page@free=\dimen166
+\premulticols=\dimen167
+\postmulticols=\dimen168
+\multicolsep=\skip53
+\multicolbaselineskip=\skip54
+\partial@page=\box56
+\last@line=\box57
+\mc@boxedresult=\box58
+\maxbalancingoverflow=\dimen169
+\mult@rightbox=\box59
+\mult@grightbox=\box60
+\mult@firstbox=\box61
+\mult@gfirstbox=\box62
+\@tempa=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\c@minrows=\count292
+\c@columnbadness=\count293
+\c@finalcolumnbadness=\count294
+\last@try=\dimen170
+\multicolovershoot=\dimen171
+\multicolundershoot=\dimen172
+\mult@nat@firstbox=\box99
+\colbreak@box=\box100
+\mc@col@check@num=\count295
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/tools\enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks24
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+\f@nch@headwidth=\skip55
+\f@nch@offset@elh=\skip56
+\f@nch@offset@erh=\skip57
+\f@nch@offset@olh=\skip58
+\f@nch@offset@orh=\skip59
+\f@nch@offset@elf=\skip60
+\f@nch@offset@erf=\skip61
+\f@nch@offset@olf=\skip62
+\f@nch@offset@orf=\skip63
+\f@nch@height=\skip64
+\f@nch@footalignment=\skip65
+\f@nch@widthL=\skip66
+\f@nch@widthC=\skip67
+\f@nch@widthR=\skip68
+\@temptokenb=\toks25
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.sty
+Package: lastpage 2025/06/06 v2.1g lastpage: 2.09 or 2e? (HMM)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.sty
+Package: lastpage2e 2025/06/06 v2.1g Decide which 2e lastpage version to use (HMM)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpageclassic.sty
+Package: lastpageclassic 2025/06/06 v2.1g Refers to last page's name (HMM; JPG)
+) 
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip69
+\LTright=\skip70
+\LTpre=\skip71
+\LTpost=\skip72
+\LTchunksize=\count296
+\LTcapwidth=\dimen173
+\LT@head=\box101
+\LT@firsthead=\box102
+\LT@foot=\box103
+\LT@lastfoot=\box104
+\LT@gbox=\box105
+\LT@cols=\count297
+\LT@rows=\count298
+\c@LT@tables=\count299
+\c@LT@chunks=\count300
+\LT@p@ftn=\toks26
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
+\CommentStream=\write3
+ Excluding comment 'comment') (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/acronym\acronym.sty
+Package: acronym 2025/01/17 v1.50 Support for acronyms (Tobias Oetiker)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/bigfoot\suffix.sty
+Package: suffix 2006/07/15 1.5a Variant command support
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.tex
+\xs_counta=\count301
+\xs_countb=\count302
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+)
+\AC@clearlist=\toks27
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count303
+\float@exts=\toks28
+\float@box=\box106
+\@float@everytoks=\toks29
+\@floatcapt=\box107
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks30
+\pgfutil@tempdima=\dimen174
+\pgfutil@tempdimb=\dimen175
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box108
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks31
+\pgfkeys@temptoks=\toks32
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks33
+))
+\pgf@x=\dimen176
+\pgf@y=\dimen177
+\pgf@xa=\dimen178
+\pgf@ya=\dimen179
+\pgf@xb=\dimen180
+\pgf@yb=\dimen181
+\pgf@xc=\dimen182
+\pgf@yc=\dimen183
+\pgf@xd=\dimen184
+\pgf@yd=\dimen185
+\w@pgf@writea=\write4
+\r@pgf@reada=\read2
+\c@pgf@counta=\count304
+\c@pgf@countb=\count305
+\c@pgf@countc=\count306
+\c@pgf@countd=\count307
+\t@pgf@toka=\toks34
+\t@pgf@tokb=\toks35
+\t@pgf@tokc=\toks36
+\pgf@sys@id@count=\count308
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+))) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count309
+\pgfsyssoftpath@bigbuffer@items=\count310
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen186
+\pgfmath@count=\count311
+\pgfmath@box=\box109
+\pgfmath@toks=\toks37
+\pgfmath@stack@operand=\toks38
+\pgfmath@stack@operation=\toks39
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count312
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen187
+\pgf@picmaxx=\dimen188
+\pgf@picminy=\dimen189
+\pgf@picmaxy=\dimen190
+\pgf@pathminx=\dimen191
+\pgf@pathmaxx=\dimen192
+\pgf@pathminy=\dimen193
+\pgf@pathmaxy=\dimen194
+\pgf@xx=\dimen195
+\pgf@xy=\dimen196
+\pgf@yx=\dimen197
+\pgf@yy=\dimen198
+\pgf@zx=\dimen199
+\pgf@zy=\dimen256
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen257
+\pgf@path@lasty=\dimen258
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen259
+\pgf@shorten@start@additional=\dimen260
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box110
+\pgf@hbox=\box111
+\pgf@layerbox@main=\box112
+\pgf@picture@serial@count=\count313
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen261
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen262
+\pgf@pt@y=\dimen263
+\pgf@pt@temp=\dimen264
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen265
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen266
+\pgf@sys@shading@range@num=\count314
+\pgf@shadingcount=\count315
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box113
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box114
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen267
+\pgf@nodesepend=\dimen268
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen269
+\pgffor@skip=\dimen270
+\pgffor@stack=\toks40
+\pgffor@toks=\toks41
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count316
+\pgfplotmarksize=\dimen271
+)
+\tikz@lastx=\dimen272
+\tikz@lasty=\dimen273
+\tikz@lastxsaved=\dimen274
+\tikz@lastysaved=\dimen275
+\tikz@lastmovetox=\dimen276
+\tikz@lastmovetoy=\dimen277
+\tikzleveldistance=\dimen278
+\tikzsiblingdistance=\dimen279
+\tikz@figbox=\box115
+\tikz@figbox@bg=\box116
+\tikz@tempbox=\box117
+\tikz@tempbox@bg=\box118
+\tikztreelevel=\count317
+\tikznumberofchildren=\count318
+\tikznumberofcurrentchild=\count319
+\tikz@fig@count=\count320
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count321
+\pgfmatrixcurrentcolumn=\count322
+\pgf@matrix@numberofcolumns=\count323
+)
+\tikz@expandcount=\count324
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\arrowsize=\dimen280
+)) (pagesetup.cfg) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip73
+\bibsep=\skip74
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count325
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/cite\chapterbib.sty
+\c@inputfile=\count326
+Package: chapterbib 2010/09/18  v 1.17
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/letltxmacro\letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count327
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count328
+)
+\@linkdim=\dimen281
+\Hy@linkcounter=\count329
+\Hy@pagecounter=\count330
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count331
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `breaklinks' set `true' on input line 4064.
+Package hyperref Info: Hyper figures OFF on input line 4181.
+Package hyperref Info: Link nesting OFF on input line 4186.
+Package hyperref Info: Hyper index ON on input line 4189.
+Package hyperref Info: Plain pages OFF on input line 4196.
+Package hyperref Info: Backreferencing OFF on input line 4201.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4448.
+\c@Hy@tempcnt=\count332
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4786.
+\XeTeXLinkMargin=\dimen282
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count333
+\Field@Width=\dimen283
+\Fld@charsize=\dimen284
+Package hyperref Info: Hyper figures OFF on input line 6065.
+Package hyperref Info: Link nesting OFF on input line 6070.
+Package hyperref Info: Hyper index ON on input line 6073.
+Package hyperref Info: backreferencing OFF on input line 6080.
+Package hyperref Info: Link coloring OFF on input line 6085.
+Package hyperref Info: Link coloring with OCG OFF on input line 6090.
+Package hyperref Info: PDF/A mode OFF on input line 6095.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/base\atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count334
+\c@Item=\count335
+\c@Hfootnote=\count336
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2023-11-26 v7.01g Hyperref driver for pdfTeX
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
+with kernel methods
+)
+\Fld@listcount=\count337
+\c@bookmark@seq@number=\count338
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip75
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 33.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/breakurl\breakurl.sty
+Package: breakurl 2013/04/10 v1.40 Breakable hyperref URLs
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+\XKV@toks=\toks42
+\XKV@tempa@toks=\toks43
+)
+\XKV@depth=\count339
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+)
+
+Package breakurl Warning: You are using breakurl while processing via pdflatex.
+(breakurl)                \burl will be just a synonym of \url.
+(breakurl)                 on input line 48.
+
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count340
+\l__pdf_internal_box=\box119
+) (Report.aux (Front_matters/cover.aux))
+\openout1 = `Report.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count341
+\scratchdimen=\dimen285
+\scratchbox=\box120
+\nofMPsegments=\count342
+\nofMParguments=\count343
+\everyMPshowfont=\toks44
+\MPscratchCnt=\count344
+\MPscratchDim=\dimen286
+\MPnumerator=\count345
+\makeMPintoPDFobject=\count346
+\everyMPtoPDFconversion=\toks45
+) (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+ (C:\Users\chool\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: End \AtBeginDocument code.
+\c@lstlisting=\count347
+Package hyperref Info: Link coloring ON on input line 41.
+ (Report.out) (Report.out)
+\@outlinefile=\write5
+\openout5 = `Report.out'.
+
+\openout2 = `Front_matters/cover.aux'.
+
+ (Front_matters/cover.tex
+<Front_matters/uor_logo.jpg, id=310, 236.885pt x 332.24126pt>
+File: Front_matters/uor_logo.jpg Graphic file (type jpg)
+<use Front_matters/uor_logo.jpg>
+Package pdftex.def Info: Front_matters/uor_logo.jpg  used on input line 7.
+(pdftex.def)             Requested size: 56.9055pt x 79.8105pt.
+) [1
+
+
+
+{C:/Users/chool/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./Front_matters/uor_logo.jpg>] (Front_matters/abstract.tex) (Front_matters/acknowledgements.tex [2
+
+
+
+]) [3
+
+] (Report.toc
+Overfull \hbox (3.3658pt too wide) in paragraph at lines 25--25
+ [][] [][][]\OT1/cmr/m/n/12 Hardware Ac-cel-er-a-tion and FPGA-Based Ac-cel-er-a-tion Ap-proaches[][] [][]  
+ []
+
+[4
+
+])
+\tf@toc=\write6
+\openout6 = `Report.toc'.
+
+ [5] (Report.lof
+Package acronym Info: Label `acro:PCIe' newly defined as it shall be overridden
+although it is yet undefined on input line 23.
+Package acronym Info: Label `acro:2D' newly defined as it shall be overridden
+although it is yet undefined on input line 25.
+
+Overfull \hbox (2.52693pt too wide) in paragraph at lines 25--25
+ [][] [][][]\OT1/cmr/m/n/12 The Train-ing curves show-ing loss and dice score in the [][][]Two-Dimensional 
+ []
+
+Package acronym Info: Label `acro:2.5D' newly defined as it shall be overridden
+although it is yet undefined on input line 26.
+Package acronym Info: Label `acro:AXI' newly defined as it shall be overridden
+although it is yet undefined on input line 32.
+[6
+
+])
+\tf@lof=\write7
+\openout7 = `Report.lof'.
+
+ [7] (Report.lot)
+\tf@lot=\write8
+\openout8 = `Report.lot'.
+
+ (Front_matters/acronyms.tex [8
+
+] [9
+
+]) [10] (Chapters/ch_1.tex
+Chapter 1.
+Package acronym Info: Label `acro:CPU' newly defined as it shall be overridden
+although it is yet undefined on input line 7.
+Package acronym Info: Label `acro:GPU' newly defined as it shall be overridden
+although it is yet undefined on input line 7.
+Package acronym Info: Label `acro:FPGA' newly defined as it shall be overridden
+although it is yet undefined on input line 10.
+Package acronym Info: Label `acro:MRI' newly defined as it shall be overridden
+although it is yet undefined on input line 22.
+Package acronym Info: Label `acro:CT' newly defined as it shall be overridden
+although it is yet undefined on input line 23.
+Package acronym Info: Label `acro:CNN' newly defined as it shall be overridden
+although it is yet undefined on input line 24.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.33 
+      [1
+
+
+]
+Package acronym Info: Label `acro:FCN' newly defined as it shall be overridden
+although it is yet undefined on input line 54.
+
+Overfull \hbox (2.43103pt too wide) in paragraph at lines 53--65
+\OT1/cmr/m/n/12 hances seg-men-ta-tion ac-cu-racy and gen-er-al-iza-tion across dif-fer-ent imag-ing modalities[[]]
+ []
+
+[2]
+Package acronym Info: Label `acro:ASIC' newly defined as it shall be overridden
+although it is yet undefined on input line 83.
+Package acronym Info: Label `acro:TPU' newly defined as it shall be overridden
+although it is yet undefined on input line 84.
+Package acronym Info: Label `acro:DDR' newly defined as it shall be overridden
+although it is yet undefined on input line 102.
+Package acronym Info: Label `acro:ASIC' overridden on input line 105.
+ [3]
+Overfull \hbox (1.6477pt too wide) in paragraph at lines 140--142
+[]\OT1/cmr/m/n/12 To op-ti-mize hard-ware per-for-mance us-ing pipelin-ing, which al-lows mul-ti-ple stages
+ []
+
+Package acronym Info: Label `acro:HDL' newly defined as it shall be overridden
+although it is yet undefined on input line 156.
+Package acronym Info: Label `acro:BRATS' newly defined as it shall be overridden
+although it is yet undefined on input line 159.
+
+Package acronym Warning: Acronym BRATS is not defined on input line 159.
+
+
+Package acronym Warning: Acronym BRATS is not defined on input line 159.
+
+[4]
+Package acronym Info: Label `acro:EM' newly defined as it shall be overridden
+although it is yet undefined on input line 187.
+Package acronym Info: Label `acro:3D' newly defined as it shall be overridden
+although it is yet undefined on input line 197.
+
+Overfull \hbox (3.00557pt too wide) in paragraph at lines 194--207
+\OT1/cmr/m/n/12 u-met-ric med-i-cal imag-ing data. The [][] ap-proach was ex-tended to three dimensions[[]],
+ []
+
+[5]
+Package acronym Info: Label `acro:PCA' newly defined as it shall be overridden
+although it is yet undefined on input line 237.
+Package acronym Info: Label `acro:ASPP' newly defined as it shall be overridden
+although it is yet undefined on input line 240.
+ [6]
+Package acronym Info: Label `acro:GA' newly defined as it shall be overridden
+although it is yet undefined on input line 245.
+
+Overfull \hbox (14.60313pt too wide) in paragraph at lines 251--262
+\OT1/cmr/m/n/12 Loss en-hanced seg-men-ta-tion ac-cu-racy in datasets with im-bal-anced class distributions[[]]. 
+ []
+
+
+Overfull \hbox (0.61934pt too wide) in paragraph at lines 272--272
+[]\OT1/cmr/bx/n/14.4 Hardware-Aware Op-ti-miza-tion and FPGA De-ploy-ment 
+ []
+
+Package acronym Info: Label `acro:IoU' newly defined as it shall be overridden
+although it is yet undefined on input line 288.
+[7]
+Package acronym Info: Label `acro:SCDM' newly defined as it shall be overridden
+although it is yet undefined on input line 317.
+Package acronym Info: Label `acro:WHD' newly defined as it shall be overridden
+although it is yet undefined on input line 319.
+Package acronym Info: Label `acro:FFT' newly defined as it shall be overridden
+although it is yet undefined on input line 322.
+Package acronym Info: Label `acro:BRAM' newly defined as it shall be overridden
+although it is yet undefined on input line 329.
+Package acronym Info: Label `acro:DSP' newly defined as it shall be overridden
+although it is yet undefined on input line 329.
+ [8]
+Package acronym Info: Label `acro:GUI' newly defined as it shall be overridden
+although it is yet undefined on input line 359.
+Package acronym Info: Label `acro:AEM' newly defined as it shall be overridden
+although it is yet undefined on input line 367.
+Package acronym Info: Label `acro:MCM' newly defined as it shall be overridden
+although it is yet undefined on input line 367.
+
+Overfull \hbox (1.61856pt too wide) in paragraph at lines 363--370
+\OT1/cmr/m/n/12 bileNet, Shuf-fleNet, and YOLO. Their [][][]area ef-fi-ciency model ([])[] and [][][]Multiplication
+ []
+
+[9]
+Package acronym Info: Label `acro:PE' newly defined as it shall be overridden
+although it is yet undefined on input line 386.
+Package acronym Info: Label `acro:DTU' newly defined as it shall be overridden
+although it is yet undefined on input line 388.
+Package acronym Info: Label `acro:OTU' newly defined as it shall be overridden
+although it is yet undefined on input line 389.
+ [10]
+Package acronym Info: Label `acro:ReLU' newly defined as it shall be overridden
+although it is yet undefined on input line 436.
+
+
+Package acronym Warning: Acronym BRATS is not defined on input line 436.
+
+Package acronym Info: Label `acro:DMA' newly defined as it shall be overridden
+although it is yet undefined on input line 457.
+Package acronym Info: Label `acro:PC' newly defined as it shall be overridden
+although it is yet undefined on input line 464.
+[11]
+<Images/Chapter 1/meth1.png, id=1060, 730.22812pt x 307.90031pt>
+File: Images/Chapter 1/meth1.png Graphic file (type png)
+<use Images/Chapter 1/meth1.png>
+Package pdftex.def Info: Images/Chapter 1/meth1.png  used on input line 470.
+(pdftex.def)             Requested size: 433.62pt x 182.83414pt.
+
+
+Package acronym Warning: Acronym BRATS is not defined on input line 479.
+
+[12 <./Images/Chapter 1/meth1.png>]
+
+Package acronym Warning: Acronym BRATS is not defined on input line 540.
+
+[13]
+<Images/Chapter 1/G_Chart.png, id=1094, 1245.15187pt x 702.37407pt>
+File: Images/Chapter 1/G_Chart.png Graphic file (type png)
+<use Images/Chapter 1/G_Chart.png>
+Package pdftex.def Info: Images/Chapter 1/G_Chart.png  used on input line 564.
+(pdftex.def)             Requested size: 686.99539pt x 387.52872pt.
+
+
+LaTeX Warning: Float too large for page by 14.39323pt on input line 567.
+
+
+Overfull \hbox (3.50818pt too wide) in paragraph at lines 582--609
+ [][] 
+ []
+
+[14] [15 <./Images/Chapter 1/G_Chart.png>]
+Package acronym Info: Label `acro:SDK' newly defined as it shall be overridden
+although it is yet undefined on input line 626.
+
+Overfull \hbox (10.81844pt too wide) in paragraph at lines 628--629
+[]\OT1/cmr/m/n/12 Medical Im-age Pro-cess-ing Tools : MAT-LAB, Python li-braries (e.g., OpenCV,
+ []
+
+
+Package acronym Warning: Acronym BRATS is not defined on input line 632.
+
+) (Chapters/ch_2.tex [16]
+Chapter 2.
+Package acronym Info: Label `acro:BraTS' newly defined as it shall be overridden
+although it is yet undefined on input line 6.
+[17
+
+] [18] [19] [20] [21]
+Overfull \hbox (31.50987pt too wide) in paragraph at lines 217--219
+[]\OT1/cmr/m/n/12 Pipeline 3 then per-forms the fi-nal ad-di-tion be-tween add[]result[]s1[]r and mul2add[]result[]r,
+ []
+
+<Images/Chapter 2/conv3x3.PNG, id=1192, 830.10126pt x 1173.38374pt>
+File: Images/Chapter 2/conv3x3.PNG Graphic file (type png)
+<use Images/Chapter 2/conv3x3.PNG>
+Package pdftex.def Info: Images/Chapter 2/conv3x3.PNG  used on input line 228.
+(pdftex.def)             Requested size: 433.62pt x 612.93823pt.
+[22] [23 <./Images/Chapter 2/conv3x3.PNG>]
+<Images/Chapter 2/maxpool.PNG, id=1203, 723.70375pt x 537.00626pt>
+File: Images/Chapter 2/maxpool.PNG Graphic file (type png)
+<use Images/Chapter 2/maxpool.PNG>
+Package pdftex.def Info: Images/Chapter 2/maxpool.PNG  used on input line 256.
+(pdftex.def)             Requested size: 361.34999pt x 268.13373pt.
+ [24 <./Images/Chapter 2/maxpool.PNG>]
+Package acronym Info: Label `acro:FSM' newly defined as it shall be overridden
+although it is yet undefined on input line 284.
+ [25]
+<Images/Chapter 2/upconv.png, id=1222, 831.105pt x 1174.3875pt>
+File: Images/Chapter 2/upconv.png Graphic file (type png)
+<use Images/Chapter 2/upconv.png>
+Package pdftex.def Info: Images/Chapter 2/upconv.png  used on input line 330.
+(pdftex.def)             Requested size: 361.34999pt x 510.60358pt.
+ [26] [27 <./Images/Chapter 2/upconv.png>] [28]
+Overfull \hbox (1.5293pt too wide) in paragraph at lines 417--421
+\OT1/cmr/m/n/12 mod-ule. This ac-ti-va-tion op-er-ates iden-ti-cally to the first ReLU stage, ap-ply-ing element-
+ []
+
+<Images/Chapter 2/OverallControl-Encoder_Block.drawio.png, id=1248, 1073.00874pt x 492.84125pt>
+File: Images/Chapter 2/OverallControl-Encoder_Block.drawio.png Graphic file (type png)
+<use Images/Chapter 2/OverallControl-Encoder_Block.drawio.png>
+Package pdftex.def Info: Images/Chapter 2/OverallControl-Encoder_Block.drawio.png  used on input line 439.
+(pdftex.def)             Requested size: 361.34999pt x 165.96953pt.
+[29] [30 <./Images/Chapter 2/OverallControl-Encoder_Block.drawio.png>]
+Overfull \hbox (6.89212pt too wide) in paragraph at lines 488--492
+[]\OT1/cmr/m/n/12 Following the sec-ond con-vo-lu-tion, an-other [][] ac-ti-va-tion in-tro-duces non-linearity.
+ []
+
+<Images/Chapter 2/OverallControl-Decoder_Block.drawio.png, id=1261, 1093.08376pt x 342.27875pt>
+File: Images/Chapter 2/OverallControl-Decoder_Block.drawio.png Graphic file (type png)
+<use Images/Chapter 2/OverallControl-Decoder_Block.drawio.png>
+Package pdftex.def Info: Images/Chapter 2/OverallControl-Decoder_Block.drawio.png  used on input line 496.
+(pdftex.def)             Requested size: 361.34999pt x 113.15079pt.
+[31 <./Images/Chapter 2/OverallControl-Decoder_Block.drawio.png>]
+Package acronym Info: Label `acro:DEMUX' newly defined as it shall be overridden
+although it is yet undefined on input line 538.
+Package acronym Info: Label `acro:MUX' newly defined as it shall be overridden
+although it is yet undefined on input line 564.
+ [32]
+<Images/Chapter 2/OverallControl-Overall_Control.drawio.png, id=1306, 1173.38374pt x 1660.2025pt>
+File: Images/Chapter 2/OverallControl-Overall_Control.drawio.png Graphic file (type png)
+<use Images/Chapter 2/OverallControl-Overall_Control.drawio.png>
+Package pdftex.def Info: Images/Chapter 2/OverallControl-Overall_Control.drawio.png  used on input line 623.
+(pdftex.def)             Requested size: 433.62pt x 613.50534pt.
+ [33] [34 <./Images/Chapter 2/OverallControl-Overall_Control.drawio.png>]
+<Images/Chapter 2/conv3x3_testing.png, id=1321, 1156.32pt x 620.3175pt>
+File: Images/Chapter 2/conv3x3_testing.png Graphic file (type png)
+<use Images/Chapter 2/conv3x3_testing.png>
+Package pdftex.def Info: Images/Chapter 2/conv3x3_testing.png  used on input line 637.
+(pdftex.def)             Requested size: 433.62pt x 232.61848pt.
+<Images/Chapter 2/encode_test.png, id=1322, 1156.32pt x 620.3175pt>
+File: Images/Chapter 2/encode_test.png Graphic file (type png)
+<use Images/Chapter 2/encode_test.png>
+Package pdftex.def Info: Images/Chapter 2/encode_test.png  used on input line 645.
+(pdftex.def)             Requested size: 433.62pt x 232.61848pt.
+<Images/Chapter 2/decode_test.png, id=1323, 1156.32pt x 620.3175pt>
+File: Images/Chapter 2/decode_test.png Graphic file (type png)
+<use Images/Chapter 2/decode_test.png>
+Package pdftex.def Info: Images/Chapter 2/decode_test.png  used on input line 653.
+(pdftex.def)             Requested size: 433.62pt x 232.61848pt.
+ [35 <./Images/Chapter 2/encode_test.png> <./Images/Chapter 2/conv3x3_testing.png>]
+<Images/Chapter 2/u_net.png, id=1331, 1156.32pt x 620.3175pt>
+File: Images/Chapter 2/u_net.png Graphic file (type png)
+<use Images/Chapter 2/u_net.png>
+Package pdftex.def Info: Images/Chapter 2/u_net.png  used on input line 663.
+(pdftex.def)             Requested size: 433.62pt x 232.61848pt.
+ [36 <./Images/Chapter 2/decode_test.png> <./Images/Chapter 2/u_net.png>]
+Package acronym Info: Label `acro:RTL' newly defined as it shall be overridden
+although it is yet undefined on input line 677.
+Package acronym Info: Label `acro:HLS' newly defined as it shall be overridden
+although it is yet undefined on input line 678.
+Package acronym Info: Label `acro:RAM' newly defined as it shall be overridden
+although it is yet undefined on input line 695.
+ [37]
+<Images/Chapter 2/AXI_MM2S.jpg, id=1355, 774.895pt x 603.25375pt>
+File: Images/Chapter 2/AXI_MM2S.jpg Graphic file (type jpg)
+<use Images/Chapter 2/AXI_MM2S.jpg>
+Package pdftex.def Info: Images/Chapter 2/AXI_MM2S.jpg  used on input line 718.
+(pdftex.def)             Requested size: 361.34999pt x 281.31091pt.
+<Images/Chapter 2/AXI_S2MM.jpg, id=1359, 774.895pt x 603.25375pt>
+File: Images/Chapter 2/AXI_S2MM.jpg Graphic file (type jpg)
+<use Images/Chapter 2/AXI_S2MM.jpg>
+Package pdftex.def Info: Images/Chapter 2/AXI_S2MM.jpg  used on input line 741.
+(pdftex.def)             Requested size: 361.34999pt x 281.31091pt.
+ [38 <./Images/Chapter 2/AXI_MM2S.jpg>]
+<Images/Chapter 2/Control_Interface.jpg, id=1366, 533.995pt x 865.2325pt>
+File: Images/Chapter 2/Control_Interface.jpg Graphic file (type jpg)
+<use Images/Chapter 2/Control_Interface.jpg>
+Package pdftex.def Info: Images/Chapter 2/Control_Interface.jpg  used on input line 761.
+(pdftex.def)             Requested size: 361.34999pt x 585.51181pt.
+Package acronym Info: Label `acro:TRD' newly defined as it shall be overridden
+although it is yet undefined on input line 778.
+<Images/Chapter 2/board.png, id=1373, 677.53125pt x 435.87843pt>
+File: Images/Chapter 2/board.png Graphic file (type png)
+<use Images/Chapter 2/board.png>
+Package pdftex.def Info: Images/Chapter 2/board.png  used on input line 786.
+(pdftex.def)             Requested size: 433.62pt x 278.9679pt.
+<Images/Chapter 2/machine.png, id=1374, 915.42pt x 694.84593pt>
+File: Images/Chapter 2/machine.png Graphic file (type png)
+<use Images/Chapter 2/machine.png>
+Package pdftex.def Info: Images/Chapter 2/machine.png  used on input line 796.
+(pdftex.def)             Requested size: 433.62pt x 329.13283pt.
+Package acronym Info: Label `acro:MIG' newly defined as it shall be overridden
+although it is yet undefined on input line 812.
+ [39 <./Images/Chapter 2/AXI_S2MM.jpg>] [40 <./Images/Chapter 2/Control_Interface.jpg>] [41 <./Images/Chapter 2/board.png> <./Images/Chapter 2/machine.png>]
+<Images/Chapter 2/mig7.png, id=1405, 1156.32pt x 620.3175pt>
+File: Images/Chapter 2/mig7.png Graphic file (type png)
+<use Images/Chapter 2/mig7.png>
+Package pdftex.def Info: Images/Chapter 2/mig7.png  used on input line 819.
+(pdftex.def)             Requested size: 433.62pt x 232.61848pt.
+) (Chapters/ch_3.tex [42 <./Images/Chapter 2/mig7.png>]
+Chapter 3.
+<Images/Chapter 3/image1.jpeg, id=1420, 1606.0pt x 1067.99pt>
+File: Images/Chapter 3/image1.jpeg Graphic file (type jpg)
+<use Images/Chapter 3/image1.jpeg>
+Package pdftex.def Info: Images/Chapter 3/image1.jpeg  used on input line 25.
+(pdftex.def)             Requested size: 361.34999pt x 240.28738pt.
+<Images/Chapter 3/image2.jpeg, id=1423, 1606.0pt x 1067.99pt>
+File: Images/Chapter 3/image2.jpeg Graphic file (type jpg)
+<use Images/Chapter 3/image2.jpeg>
+Package pdftex.def Info: Images/Chapter 3/image2.jpeg  used on input line 33.
+(pdftex.def)             Requested size: 361.34999pt x 240.28738pt.
+[43
+
+] [44 <./Images/Chapter 3/image1.jpeg> <./Images/Chapter 3/image2.jpeg>]
+<Images/Chapter 3/image3.jpeg, id=1444, 1606.0pt x 404.51125pt>
+File: Images/Chapter 3/image3.jpeg Graphic file (type jpg)
+<use Images/Chapter 3/image3.jpeg>
+Package pdftex.def Info: Images/Chapter 3/image3.jpeg  used on input line 89.
+(pdftex.def)             Requested size: 361.34999pt x 91.0111pt.
+<Images/Chapter 3/image4.jpg, id=1447, 481.8pt x 131.74219pt>
+File: Images/Chapter 3/image4.jpg Graphic file (type jpg)
+<use Images/Chapter 3/image4.jpg>
+Package pdftex.def Info: Images/Chapter 3/image4.jpg  used on input line 97.
+(pdftex.def)             Requested size: 361.34999pt x 98.8084pt.
+ [45 <./Images/Chapter 3/image3.jpeg>]
+Package acronym Info: Label `acro:IO' newly defined as it shall be overridden
+although it is yet undefined on input line 113.
+
+Overfull \hbox (10.96608pt too wide) in paragraph at lines 110--115
+\OT1/cmr/m/n/12 pa-ram-e-ters: DATA[]WIDTH (bit width of a sin-gle data el-e-ment) and NUM[]ELEMENTS
+ []
+
+
+Overfull \hbox (3.3962pt too wide) in paragraph at lines 195--216
+ [] 
+ []
+
+[46 <./Images/Chapter 3/image4.jpg>] [47]
+Package acronym Info: Label `acro:LUT' newly defined as it shall be overridden
+although it is yet undefined on input line 222.
+ [48] [49]
+Overfull \hbox (4.58517pt too wide) in paragraph at lines 381--382
+[]\OT1/cmr/m/n/12 The junc-tion tem-per-a-ture es-ti-mates re-mained be-low crit-i-cal lim-its 25.278de-greeCel-
+ []
+
+[50] [51]
+<Images/Chapter 3/MM2S.png, id=1514, 869.2475pt x 631.35875pt>
+File: Images/Chapter 3/MM2S.png Graphic file (type png)
+<use Images/Chapter 3/MM2S.png>
+Package pdftex.def Info: Images/Chapter 3/MM2S.png  used on input line 503.
+(pdftex.def)             Requested size: 397.48499pt x 288.7041pt.
+<Images/Chapter 3/MM2S_Waveforms.png, id=1516, 1927.2pt x 988.69376pt>
+File: Images/Chapter 3/MM2S_Waveforms.png Graphic file (type png)
+<use Images/Chapter 3/MM2S_Waveforms.png>
+Package pdftex.def Info: Images/Chapter 3/MM2S_Waveforms.png  used on input line 514.
+(pdftex.def)             Requested size: 397.48499pt x 203.90552pt.
+ [52 <./Images/Chapter 3/MM2S.png>]
+<Images/Chapter 3/S2MM.png, id=1525, 869.2475pt x 631.35875pt>
+File: Images/Chapter 3/S2MM.png Graphic file (type png)
+<use Images/Chapter 3/S2MM.png>
+Package pdftex.def Info: Images/Chapter 3/S2MM.png  used on input line 530.
+(pdftex.def)             Requested size: 397.48499pt x 288.7041pt.
+<Images/Chapter 3/ControlInterface.png, id=1529, 869.2475pt x 631.35875pt>
+File: Images/Chapter 3/ControlInterface.png Graphic file (type png)
+<use Images/Chapter 3/ControlInterface.png>
+Package pdftex.def Info: Images/Chapter 3/ControlInterface.png  used on input line 543.
+(pdftex.def)             Requested size: 397.48499pt x 288.7041pt.
+<Images/Chapter 3/ControlInterface_Waveforms.png, id=1532, 1927.2pt x 988.69376pt>
+File: Images/Chapter 3/ControlInterface_Waveforms.png Graphic file (type png)
+<use Images/Chapter 3/ControlInterface_Waveforms.png>
+Package pdftex.def Info: Images/Chapter 3/ControlInterface_Waveforms.png  used on input line 551.
+(pdftex.def)             Requested size: 397.48499pt x 203.90552pt.
+ [53 <./Images/Chapter 3/MM2S_Waveforms.png>] [54 <./Images/Chapter 3/S2MM.png> <./Images/Chapter 3/ControlInterface.png>]
+Package acronym Info: Label `acro:pc' newly defined as it shall be overridden
+although it is yet undefined on input line 562.
+
+
+Package acronym Warning: Acronym pc is not defined on input line 562.
+
+
+Package acronym Warning: Acronym pc is not defined on input line 562.
+
+<Images/Chapter 3/cmd.JPG, id=1547, 576.65437pt x 328.97906pt>
+File: Images/Chapter 3/cmd.JPG Graphic file (type jpg)
+<use Images/Chapter 3/cmd.JPG>
+Package pdftex.def Info: Images/Chapter 3/cmd.JPG  used on input line 567.
+(pdftex.def)             Requested size: 433.62pt x 247.38626pt.
+<Images/Chapter 3/Screenshot1.png, id=1551, 1371.1225pt x 770.88pt>
+File: Images/Chapter 3/Screenshot1.png Graphic file (type png)
+<use Images/Chapter 3/Screenshot1.png>
+Package pdftex.def Info: Images/Chapter 3/Screenshot1.png  used on input line 576.
+(pdftex.def)             Requested size: 433.62pt x 243.79303pt.
+<Images/Chapter 3/Screenshot2.png, id=1557, 1371.1225pt x 770.88pt>
+File: Images/Chapter 3/Screenshot2.png Graphic file (type png)
+<use Images/Chapter 3/Screenshot2.png>
+Package pdftex.def Info: Images/Chapter 3/Screenshot2.png  used on input line 587.
+(pdftex.def)             Requested size: 433.62pt x 243.79303pt.
+Package acronym Info: Label `acro:ILA' newly defined as it shall be overridden
+although it is yet undefined on input line 594.
+<Images/Chapter 3/cnv0.png, id=1565, 1156.32pt x 650.43pt>
+File: Images/Chapter 3/cnv0.png Graphic file (type png)
+<use Images/Chapter 3/cnv0.png>
+Package pdftex.def Info: Images/Chapter 3/cnv0.png  used on input line 602.
+(pdftex.def)             Requested size: 433.62pt x 243.91064pt.
+<Images/Chapter 3/cnv1.png, id=1566, 1156.32pt x 650.43pt>
+File: Images/Chapter 3/cnv1.png Graphic file (type png)
+<use Images/Chapter 3/cnv1.png>
+Package pdftex.def Info: Images/Chapter 3/cnv1.png  used on input line 610.
+(pdftex.def)             Requested size: 433.62pt x 243.91064pt.
+<Images/Chapter 3/cnv2.png, id=1567, 1156.32pt x 650.43pt>
+File: Images/Chapter 3/cnv2.png Graphic file (type png)
+<use Images/Chapter 3/cnv2.png>
+Package pdftex.def Info: Images/Chapter 3/cnv2.png  used on input line 618.
+(pdftex.def)             Requested size: 433.62pt x 243.91064pt.
+<Images/Chapter 3/cnv3.png, id=1568, 1156.32pt x 650.43pt>
+File: Images/Chapter 3/cnv3.png Graphic file (type png)
+<use Images/Chapter 3/cnv3.png>
+Package pdftex.def Info: Images/Chapter 3/cnv3.png  used on input line 626.
+(pdftex.def)             Requested size: 433.62pt x 243.91064pt.
+) (Chapters/ch_4.tex [55 <./Images/Chapter 3/ControlInterface_Waveforms.png>] [56 <./Images/Chapter 3/cmd.JPG> <./Images/Chapter 3/Screenshot1.png>] [57 <./Images/Chapter 3/Screenshot2.png> <./Images/Chapter 3/cnv0.png>] [58 <./Images/Chapter 3/cnv1.png> <./Images/Chapter 3/cnv2.png>] [59 <./Images/Chapter 3/cnv3.png>]
+Chapter 4.
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 2.
+
+Package acronym Info: Label `acro:AI' newly defined as it shall be overridden
+although it is yet undefined on input line 16.
+Package acronym Info: Label `acro:PL' newly defined as it shall be overridden
+although it is yet undefined on input line 26.
+Package acronym Info: Label `acro:PS' newly defined as it shall be overridden
+although it is yet undefined on input line 26.
+
+Overfull \hbox (10.44351pt too wide) in paragraph at lines 26--29
+\OT1/cmr/m/n/12 grammable Logic [][][]Programmable Logic ([])[] and [][][]Processing Sys-tem ([])[] Pro-grammable
+ []
+
+[60
+
+]) [61] (Report.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 17--20
+[]\OT1/cmr/m/n/12 ``What is Med-i-cal Im-age Seg-men-ta-tion?.'' [][]$\OT1/cmtt/m/n/12 https : / / www\OML/cmm/m/it/12 :\OT1/cmtt/m/n/12 synopsys\OML/cmm/m/it/12 :\OT1/cmtt/m/n/12 com /
+ []
+
+[62
+
+
+] [63]
+Underfull \hbox (badness 2608) in paragraph at lines 158--162
+[]\OT1/cmr/m/n/12 K. Khalil, R. Ab-delfat-tah, K. Ab-delfa-tah, and A. Sherif, ``Hard-ware
+ []
+
+) 
+AED: lastpage setting LastPage
+[64] (Report.aux (Front_matters/cover.aux))
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-04>
+ ***********
+Package rerunfilecheck Info: File `Report.out' has not changed.
+(rerunfilecheck)             Checksum: A5E54CE0D06ACFBDAA6AB3971869633C;15050.
+ ) 
+Here is how much of TeX's memory you used:
+ 26765 strings out of 474486
+ 505316 string characters out of 5743756
+ 1957542 words of memory out of 5000000
+ 48242 multiletter control sequences out of 15000+600000
+ 566256 words of font info for 64 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 84i,12n,93p,1462b,841s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\chool\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsl12.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/chool/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on Report.pdf (74 pages, 8326155 bytes).
+PDF statistics:
+ 1776 PDF objects out of 2073 (max. 8388607)
+ 354 named destinations out of 1000 (max. 500000)
+ 796 words of extra memory for PDF output out of 10000 (max. 10000000)
+

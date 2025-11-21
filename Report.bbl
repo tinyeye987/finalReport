@@ -1,0 +1,191 @@
+\begin{thebibliography}{10}
+
+\bibitem{xiong_mri-based_2021}
+S.~Xiong, G.~Wu, X.~Fan, X.~Feng, Z.~Huang, W.~Cao, X.~Zhou, S.~Ding, J.~Yu,
+  L.~Wang, and Z.~Shi, ``{MRI}-based brain tumor segmentation using
+  {FPGA}-accelerated neural network,'' {\em BMC Bioinformatics}, vol.~22,
+  p.~421, Dec. 2021.
+
+\bibitem{yang_stride-based_2020}
+C.~Yang, Y.~Wang, X.~Wang, and L.~Geng, ``A {Stride}-{Based} {Convolution}
+  {Decomposition} {Method} to {Stretch} {CNN} {Acceleration} {Algorithms} for
+  {Efficient} and {Flexible} {Hardware} {Implementation},'' {\em IEEE
+  Transactions on Circuits and Systems I: Regular Papers}, vol.~67,
+  pp.~3007--3020, Sept. 2020.
+
+\bibitem{imageSegmentation}
+``{What is Medical Image Segmentation?}.''
+  \url{https://www.synopsys.com/glossary/what-is-medical-image-segmentation.html}.
+\newblock [Online; accessed 11-03-2025].
+
+\bibitem{xu_advances_2024}
+Y.~Xu, R.~Quan, W.~Xu, Y.~Huang, X.~Chen, and F.~Liu, ``Advances in {Medical}
+  {Image} {Segmentation}: {A} {Comprehensive} {Review} of {Traditional}, {Deep}
+  {Learning} and {Hybrid} {Approaches},'' {\em Bioengineering}, vol.~11,
+  p.~1034, Oct. 2024.
+
+\bibitem{khan_transformers_2023}
+R.~F. Khan, B.-D. Lee, and M.~S. Lee, ``Transformers in medical image
+  segmentation: a narrative review,'' {\em Quantitative Imaging in Medicine and
+  Surgery}, vol.~13, pp.~8747--8767, Dec. 2023.
+
+\bibitem{dosovitskiy_image_2021}
+A.~Dosovitskiy, L.~Beyer, A.~Kolesnikov, D.~Weissenborn, X.~Zhai,
+  T.~Unterthiner, M.~Dehghani, M.~Minderer, G.~Heigold, S.~Gelly, J.~Uszkoreit,
+  and N.~Houlsby, ``An {Image} is {Worth} 16x16 {Words}: {Transformers} for
+  {Image} {Recognition} at {Scale},'' June 2021.
+\newblock arXiv:2010.11929 [cs].
+
+\bibitem{al-ali_novel_2020}
+F.~Al-Ali, T.~D. Gamage, H.~W. Nanayakkara, F.~Mehdipour, and S.~K. Ray,
+  ``Novel {Casestudy} and {Benchmarking} of {AlexNet} for {Edge} {AI}: {From}
+  {CPU} and {GPU} to {FPGA},'' in {\em 2020 {IEEE} {Canadian} {Conference} on
+  {Electrical} and {Computer} {Engineering} ({CCECE})}, (London, ON, Canada),
+  pp.~1--4, IEEE, Aug. 2020.
+
+\bibitem{wang_review_2022}
+C.~Wang and Z.~Luo, ``A {Review} of the {Optimal} {Design} of {Neural}
+  {Networks} {Based} on {FPGA},'' {\em Applied Sciences}, vol.~12, p.~10771,
+  Oct. 2022.
+
+\bibitem{mehta_qu-brats_2022}
+R.~Mehta, A.~Filos, U.~Baid, C.~Sako, R.~McKinley, M.~Rebsamen, K.~Dätwyler,
+  R.~Meier, P.~Radojewski, G.~K. Murugesan, S.~Nalawade, C.~Ganesh, B.~Wagner,
+  F.~F. Yu, B.~Fei, A.~J. Madhuranthakam, J.~A. Maldjian, L.~Daza, C.~Gómez,
+  P.~Arbeláez, C.~Dai, S.~Wang, H.~Reynaud, Y.~Mo, E.~Angelini, Y.~Guo,
+  W.~Bai, S.~Banerjee, L.~Pei, M.~Ak, S.~Rosas-González, I.~Zemmoura,
+  C.~Tauber, M.~H. Vu, T.~Nyholm, T.~Löfstedt, L.~M. Ballestar, V.~Vilaplana,
+  H.~McHugh, G.~Maso~Talou, A.~Wang, J.~Patel, K.~Chang, K.~Hoebel, M.~Gidwani,
+  N.~Arun, S.~Gupta, M.~Aggarwal, P.~Singh, E.~R. Gerstner, J.~Kalpathy-Cramer,
+  N.~Boutry, A.~Huard, L.~Vidyaratne, M.~M. Rahman, K.~M. Iftekharuddin,
+  J.~Chazalon, E.~Puybareau, G.~Tochon, J.~Ma, M.~Cabezas, X.~Llado, A.~Oliver,
+  L.~Valencia, S.~Valverde, M.~Amian, M.~Soltaninejad, A.~Myronenko,
+  A.~Hatamizadeh, X.~Feng, Q.~Dou, N.~Tustison, C.~Meyer, N.~A. Shah,
+  S.~Talbar, M.-A. Weber, A.~Mahajan, A.~Jakab, R.~Wiest, H.~M.
+  Fathallah-Shaykh, A.~Nazeri, M.~Milchenko, D.~Marcus, A.~Kotrotsou, R.~Colen,
+  J.~Freymann, J.~Kirby, C.~Davatzikos, B.~Menze, S.~Bakas, Y.~Gal, and
+  T.~Arbel, ``{QU}-{BraTS}: {MICCAI} {BraTS} 2020 {Challenge} on {Quantifying}
+  {Uncertainty} in {Brain} {Tumor} {Segmentation} – {Analysis} of {Ranking}
+  {Scores} and {Benchmarking} {Results},'' {\em Machine Learning for Biomedical
+  Imaging}, vol.~1, pp.~1--54, Aug. 2022.
+
+\bibitem{ronneberger_u-net_2015}
+O.~Ronneberger, P.~Fischer, and T.~Brox, ``U-{Net}: {Convolutional} {Networks}
+  for {Biomedical} {Image} {Segmentation},'' May 2015.
+
+\bibitem{azad_medical_2022}
+R.~Azad, E.~K. Aghdam, A.~Rauland, Y.~Jia, A.~H. Avval, A.~Bozorgpour,
+  S.~Karimijafarbigloo, J.~P. Cohen, E.~Adeli, and D.~Merhof, ``Medical {Image}
+  {Segmentation} {Review}: {The} success of {U}-{Net},'' Nov. 2022.
+\newblock arXiv:2211.14830 [eess].
+
+\bibitem{ourselin_3d_2016}
+O.~C\c{c}i\c{c}ek, A.~Abdulkadir, S.~S. Lienkamp, T.~Brox, and O.~Ronneberger,
+  ``{3D} {U}-{Net}: {Learning} {Dense} {Volumetric} {Segmentation} from
+  {Sparse} {Annotation},'' in {\em Medical {Image} {Computing} and
+  {Computer}-{Assisted} {Intervention} {MICCAI} 2016} (S.~Ourselin,
+  L.~Joskowicz, M.~R. Sabuncu, G.~Unal, and W.~Wells, eds.), vol.~9901,
+  pp.~424--432, Cham: Springer International Publishing, 2016.
+
+\bibitem{mittal_survey_2021}
+S.~Mittal and {Vibhu}, ``A survey of accelerator architectures for {3D}
+  convolution neural networks,'' {\em Journal of Systems Architecture},
+  vol.~115, p.~102041, May 2021.
+
+\bibitem{kumar_flexible_2024}
+A.~Kumar, H.~Jiang, M.~Imran, C.~Valdes, G.~Leon, D.~Kang, P.~Nataraj, Y.~Zhou,
+  M.~D. Weiss, and W.~Shao, ``A flexible 2.{5D} medical image segmentation
+  approach with in-slice and cross-slice attention,'' {\em Computers in Biology
+  and Medicine}, vol.~182, p.~109173, Nov. 2024.
+
+\bibitem{he_deep_2015}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep {Residual} {Learning} for {Image}
+  {Recognition},'' Dec. 2015.
+
+\bibitem{yousef_u-net-based_2023}
+R.~Yousef, S.~Khan, G.~Gupta, T.~Siddiqui, B.~M. Albahlal, S.~A. Alajlan, and
+  M.~A. Haq, ``U-{Net}-{Based} {Models} towards {Optimal} {MR} {Brain} {Image}
+  {Segmentation},'' {\em Diagnostics}, vol.~13, p.~1624, May 2023.
+
+\bibitem{kumar_lilhore_precise_2024}
+U.~Kumar~Lilhore, S.~Simaiya, Y.~K. Sharma, K.~S. Kaswan, K.~B. V.~B. Rao,
+  V.~V. R.~M. Rao, A.~Baliyan, A.~Bijalwan, and R.~Alroobaea, ``A precise model
+  for skin cancer diagnosis using hybrid {U}-{Net} and improved
+  {MobileNet}-{V3} with hyperparameters optimization,'' {\em Scientific
+  Reports}, vol.~14, p.~4299, Feb. 2024.
+
+\bibitem{astono_optimisation_2020}
+I.~P. Astono, J.~S. Welsh, S.~Chalup, and P.~Greer, ``Optimisation of {2D}
+  {U}-{Net} {Model} {Components} for {Automatic} {Prostate} {Segmentation} on
+  {MRI},'' {\em Applied Sciences}, vol.~10, p.~2601, Apr. 2020.
+
+\bibitem{popat_ga-based_2020}
+V.~Popat, M.~Mahdinejad, O.~Cedeño, E.~Naredo, and C.~Ryan, ``{GA}-based
+  {U}-{Net} {Architecture} {Optimization} {Applied} to {Retina} {Blood}
+  {Vessel} {Segmentation}:,'' in {\em Proceedings of the 12th {International}
+  {Joint} {Conference} on {Computational} {Intelligence}}, (Budapest, Hungary),
+  pp.~192--199, SCITEPRESS - Science and Technology Publications, 2020.
+
+\bibitem{ayalew_modified_2021}
+Y.~A. Ayalew, K.~A. Fante, and M.~A. Mohammed, ``Modified {U}-{Net} for liver
+  cancer segmentation from computed tomography images with a new class
+  balancing method,'' {\em BMC Biomedical Engineering}, vol.~3, p.~4, Dec.
+  2021.
+
+\bibitem{alquran_improved_2024}
+H.~Alquran, M.~Alslatie, A.~Rababah, and W.~A. Mustafa, ``Improved {Brain}
+  {Tumor} {Segmentation} in {MR} {Images} with a {Modified} {U}-{Net},'' {\em
+  Applied Sciences}, vol.~14, p.~6504, July 2024.
+
+\bibitem{modiboyina_lightweight_2025}
+C.~Modiboyina, I.~Chakrabarti, and S.~K. Ghosh, ``Lightweight {Low}-{Power}
+  {U}-{Net} {Architecture} for {Semantic} {Segmentation},'' {\em Circuits,
+  Systems, and Signal Processing}, vol.~44, pp.~2527--2561, Apr. 2025.
+
+\bibitem{neiso_fpga-based_2024}
+M.~K. Neiso, N.~M. Muchuka, and S.~M. Mambo, ``{FPGA}-based {Implementation} of
+  a {Resource}-{Efficient} {UNET} {Model} for {Brain} {Tumour}
+  {Segmentation},'' {\em International Journal of Advanced Computer Science and
+  Applications}, vol.~15, no.~1, 2024.
+
+\bibitem{chen_implementation_2023}
+P.~Chen and L.~Xu, ``Implementation of {FPGA}-based hardware acceleration
+  system for {U}-{Net} networks,'' in {\em 2023 {IEEE} 2nd {International}
+  {Conference} on {Electrical} {Engineering}, {Big} {Data} and {Algorithms}
+  ({EEBDA})}, (Changchun, China), pp.~1164--1166, IEEE, Feb. 2023.
+
+\bibitem{khalil_hardware_2024}
+K.~Khalil, R.~Abdelfattah, K.~Abdelfatah, and A.~Sherif, ``Hardware
+  {Acceleration}-{Based} {Scheme} for {UNET} {Implementation} {Using} {FPGA},''
+  in {\em 2024 {IEEE} 3rd {International} {Conference} on {Computing} and
+  {Machine} {Intelligence} ({ICMI})}, (Mt Pleasant, MI, USA), IEEE, Apr. 2024.
+
+\bibitem{kala_efficient_2020}
+S.~Kala and S.~Nalesh, ``Efficient {CNN} {Accelerator} on {FPGA},'' {\em IETE
+  Journal of Research}, vol.~66, pp.~733--740, Nov. 2020.
+
+\bibitem{zhang_fpga-based_2020}
+S.~Zhang, J.~Cao, Q.~Zhang, Q.~Zhang, Y.~Zhang, and Y.~Wang, ``An
+  {FPGA}-{Based} {Reconfigurable} {CNN} {Accelerator} for {YOLO},'' in {\em
+  2020 {IEEE} 3rd {International} {Conference} on {Electronics} {Technology}
+  ({ICET})}, (Chengdu, China), pp.~74--78, IEEE, May 2020.
+
+\bibitem{liu_fast_2020}
+Y.~Liu, Y.~Wang, L.~Chang, and J.~Zhou, ``A {Fast} and {Efficient} {FPGA}-based
+  {Level} {Set} {Hardware} {Accelerator} for {Image} {Segmentation},'' in {\em
+  2020 {IEEE} {International} {Conference} on {Integrated} {Circuits},
+  {Technologies} and {Applications} ({ICTA})}, (Nanjing, China), pp.~61--62,
+  IEEE, Nov. 2020.
+
+\bibitem{zhao_linear_2020}
+X.~Zhao, Y.~Wang, X.~Cai, C.~Liu, and L.~Zhang, ``Linear {Symmetric}
+  {Quantization} of {Neural} {Networks} for {Low}-precision {Integer}
+  {Hardware},'' 2020.
+
+\bibitem{vardhana_convolutional_2018}
+M.~Vardhana, N.~Arunkumar, S.~Lasrado, E.~Abdulhay, and G.~Ramirez-Gonzalez,
+  ``Convolutional neural network for bio-medical image segmentation with
+  hardware acceleration,'' {\em Cognitive Systems Research}, vol.~50,
+  pp.~10--14, Aug. 2018.
+
+\end{thebibliography}

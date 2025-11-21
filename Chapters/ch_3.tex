@@ -1,0 +1,634 @@
+\chapter{Result and Analysis}\label{cha:result}
+
+
+
+\section{U-Net Model Implementation}
+
+This section presents a comprehensive comparison of the \ac{2D} and \ac{2.5D} U-Net implementations, analyzing their training dynamics, performance metrics, 
+and suitability for brain tumor segmentation tasks. The results reveal distinct trade-offs between computational efficiency and spatial context integration.
+
+\subsection{Training Dynamics and Convergence Behavior}
+
+The two models exhibited markedly different convergence characteristics and training requirements.
+
+The \ac{2D} model converged rapidly and stabilized at stable loss curves close to 0.05 after about 30 epochs, and overall accuracy around 98\%. The training and 
+validation curves were very much correlated with very little deviation suggesting a good generalization with little overfitting as in Figure \ref{fig:img1}. The 
+tumour Dice scores were around 0.6-0.7 and they indicate consistent but not very efficient segmentation performance.
+
+The \ac{2.5D} model instead needed around 70 epochs to converge about with the same approximate values as that of the \ac{2D} model (0.05-0.10). As in 
+Figure \ref{fig:img2} consistent difference between the training and validation accuracy (95\% vs. 94\%) suggests that there is a slight overfitting, 
+which should probably be controlled by the addition of the complexity of the model and the representation richness of the input. The long process of 
+training indicates the complexity of learning that already exists on the basis of the increased 9-channel input structure.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 3/image1.jpeg}
+        \end{center}
+        \caption{The Training curves showing loss and dice score in the \ac{2D} approach}
+        \label{fig:img1}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 3/image2.jpeg}
+        \end{center}
+        \caption{The Training curves showing loss and dice score in the \ac{2.5D} approach}
+        \label{fig:img2}
+\end{figure}
+
+\subsection{Quantitative Performance Comparison}
+
+The \ac{2D} model achieved superior accuracy metrics with significantly faster convergence, demonstrating computational efficiency 
+advantages. However, as observed in Table the \ac{2.5D} model's extended training may enable better spatial feature extraction, though 
+this benefit is not directly reflected in standard accuracy metrics.
+
+The quantitative comparison of the superior model saved during each training session applied in a systematic manner, frontally 
+shows that the \ac{2D} readily wins the position. Table \ref{tb:comparison} elaborates the final validation metrics that indicate that 
+the \ac{2D} model was trained quicker, reached a higher accuracy level in the essential activity of tumor segmentation.
+
+The most observable outcome is the Validation Tumor Dice Score which is a direct measure of the capability of the model to segment 
+the tumor classes. The \ac{2D} model score was 0.73 compared to 0.68 for the \ac{2.5D} model, which implies that the increased contextual 
+information did not result in improved segmentation performance and could very well have interfered with it.
+
+\begin{table}[tb]
+\caption{Comparative Performance Metrics}
+\label{tb:comparison}
+
+\begin{center}
+\begin{tabular}{l|l|l}
+ Metric						&	Brats\_2D		&	Brats\_2.5D \\
+\hline
+ Final Validation Accuracy		& ~97.38\%			&	~96.56\%\\
+ \hline
+Training Duration (Epochs)		& 30			&  70\\
+ \hline
+ Final Loss		& ~0.0438			&  ~0.0621\\
+ \hline
+ Loss Stability		& Excellent			&  Good (minor fluctuations)\\
+ \hline
+ Tumor Dice Score		& 0.73			&  0.6767\\
+ \hline
+ Convergence Rate		& Rapid			&  Gradual\\
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Qualitative Assessment and Spatial Context}
+
+To determine the potential practical value of adopting either method a qualitative analysis of the model outcome in terms of model prediction on held-out 
+test set was done by visually inspecting the segmentations of the two methods. Special emphasis was given to so-called hard cases with ill-defined boundary and triple-slice tumours.
+
+These observations are illustrated in Figure \ref{fig:img3} and Figure \ref{fig:img4}, and they show that the two models performed in a qualitative way, 
+which was quite the same. Both produced reasonable segmentations, and neither showed an overall measurably significant difference in the processing of 
+difficult anatomical areas, or in the maintenance of slice-to-slice integrity. The observation implies that the complex preprocessing pipeline with 
+high-quality normalization, tumour enhancement, and non-rigid cropping provided a sufficient data base that enabled the \ac{2D} model to learn effective 
+features but missing the benefits of adjunct slices to the model.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 3/image3.jpeg}
+        \end{center}
+        \caption{A representative side-by-side comparison showing an input slice, the ground truth and the \ac{2D} prediction}
+        \label{fig:img3}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 3/image4.jpg}
+        \end{center}
+        \caption{A representative side-by-side comparison showing an input slice, the ground truth and the \ac{2.5D} prediction}
+        \label{fig:img4}
+\end{figure}
+
+\section{Hardware Block Implementation}
+
+This examines the findings generated by the use of simulation and implementation processes. The evaluation was focussed on three key metrics 
+timing performance, resource utilisation and power estimation using a variety of bus-width settings. The entire experimentation 
+was done on the target device, the Kintex-7 KC705 \ac{FPGA} evaluvation board. Analysis of timing was carried out with Intel QuestaSim that was 
+used to operate under the Ubuntu environment, and data of the post synthesis and implementation were acquired by Vivado environment.
+
+Each module was parameterized to accept variable bus widths through two tunable parameters: DATA\_WIDTH (bit width of a single data element) 
+and NUM\_ELEMENTS (number of elements within a single data segment). The efficient bus width can simply be obtained by multiplying the two 
+parameters above. Configurations tested had 16 x 64 (1024-bit), 16 x 32 (512-bit), 16 x 16 (256-bit) and narrower values. Broader bus widths 
+did not fit the \ac{IO} constraints of the \ac{FPGA} board, so such a system was not implemented. These broader configurations thus lack post-implementation 
+statistics of their resources and power estimations.
+
+\subsection{Timing Analysis}
+
+Timing results were obtained using simulation in Intel QuestaSim for an input image of size 128×128. A consistent trend was observed across all 
+modules: wider bus widths significantly reduced simulation time. This is attributed to the ability of the wider buses to transfer more data per 
+clock cycle, reducing the number of iterations required.
+
+As observed in Table \ref{tb:timeconv3} for the conv3x3\_axis, reducing the bus width from 1024 bits (16×64) to 72 bits (8×9) increased execution 
+time from 11.775 µs to 68.475 µs, showing a nearly 6-fold increase in delay.
+
+Similarly, as in Table \ref{tb:timemax}, maxpool2x2\_axis showed execution times ranging from 2.965 µs at 1024-bit width to 82.325 µs at 16-bit width. 
+For relu\_axis in Table \ref{tb:timerelu}, execution time varied from 2.955 µs at 1024-bit to 164.235 µs at 8-bit.
+
+This confirms that bus width is a major determinant of throughput, especially for stream-based designs.
+
+\begin{table}
+\caption{Timing analysis on conv3x3\_axis module}
+\label{tb:timeconv3}
+
+\begin{center}
+\begin{tabular}{|l|*{4}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{4}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 9\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 144 \\
+\hline
+\textbf{Time ($\mu$s)} & 11.775 & 19.335 & 34.455 & 68.475 \\
+\hline
+\textbf{DATA\_WIDTH} & \multicolumn{4}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 9\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 72 \\
+\hline
+\textbf{Time ($\mu$s)} & 11.775 & 19.335 & 34.455 & 68.475 \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{table}
+\caption{Timing analysis on maxpool2x2\_axis module}
+\label{tb:timemax}
+
+\begin{center}
+\begin{tabular}{|l|*{6}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{6}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 128 & 64 & 32\\
+\hline
+\textbf{Time ($\mu$s)} & 2.965 & 5.525 & 10.645 & 20.885 & 41.365 & 82.325  \\
+\hline
+\textbf{DATA\_WIDTH} & \multicolumn{6}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 64 & 32 & 16\\
+\hline
+\textbf{Time ($\mu$s)} & 2.965 & 5.525 & 10.645 & 20.885 & 41.365 & 82.325  \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{table}[H]
+\caption{Timing analysis on relu\_axis module}
+\label{tb:timerelu}
+
+\begin{center}
+\begin{tabular}{|l|*{7}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{7}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2 & 1\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 128 & 64 & 32 & 16 \\
+\hline
+\textbf{Time ($\mu$s)} & 2.955 & 5.515 & 10.635 & 20.875 & 41.355 & 82.315 & 164.235  \\
+\hline
+\textbf{DATA\_WIDTH} & \multicolumn{7}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2 & 1\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 64 & 32 & 16 & 8 \\
+\hline
+\textbf{Time ($\mu$s)} & 2.955 & 5.515 & 10.635 & 20.875 & 41.355 & 82.315 & 164.235  \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+\newpage
+\subsection{Resource Utilization}
+
+Here, resource usage including Slice \ac{LUT}s, Slice Registers, \ac{DSP} blocks, and \ac{IO} pins is discussed. In the selected \ac{FPGA} board, 
+there are 203800 count of slice \ac{LUT}s, 407600 of slice register, 840 \ac{DSP} blocks, 500 \ac{IO} pins and 32 clocking. 
+
+Wider bus widths naturally require more \ac{IO} pins and routing logic. For instance, the 1024-bit configurations used significantly 
+more \ac{IO} and \ac{LUT}s than the 128-bit versions.
+
+However, utilization remained within acceptable limits for most configurations except the extremely wide ones (e.g., 1024-bit), where \ac{IO} 
+constraints of the Kintex-7 device prevented complete implementation.
+
+For conv3x3\_axis in Table \ref{tb:reconv3}, \ac{LUT}s usage ranged from ~1.1\% (72-bit bus) to ~9.1\% (1024-bit bus). The maxpool2x2\_axis and 
+relu\_axis modules followed similar trends with lower overall utilization due to their simpler operations, as indicated in Table \ref{tb:remax} and Table \ref{tb:rerelu}.
+
+\begin{table}
+\caption{Resource Utilization of conv3x3\_axis module}
+\label{tb:reconv3}
+
+\begin{center}
+\begin{tabular}{|l|*{4}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{4}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 9\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 144 \\
+\hline
+\textbf{Slice LUTs (\%)} & 9.1 & 4.4 & 2.1 & 1.2 \\
+\hline
+\textbf{Slice Registers (\%)} & 8.4 & 4.1 & 2.0 & 1.0 \\
+\hline
+\textbf{DSP (\%)} & 22.1 & 10.7 & 5.0 & 2.5 \\
+\hline
+\textbf{IO (\%)} & 443.8 & 239.0 & 136.6 & 91.8 \\
+\hline
+\textbf{Clocking (\%)} & 3.125 & 3.125 & 3.125 & 3.125 \\
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{4}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 9\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 72 \\
+\hline
+\textbf{Slice LUTs (\%)} & 8.9 & 4.0 & 2.0 & 1.1 \\
+\hline
+\textbf{Slice Registers (\%)} & 5.0 & 2.4 & 1.2 & 0.6 \\
+\hline
+
+\textbf{IO (\%)} & 242.2 & 139.8 & 88.6 & 66.2 \\
+\hline
+\textbf{Clocking (\%)} & 3.125 & 3.125 & 3.125 & 3.125 \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{table}
+\caption{Resource Utilization of maxpool2x2\_axis module}
+\label{tb:remax}
+
+\begin{center}
+\begin{tabular}{|l|*{6}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{6}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 128 & 64 & 32\\
+\hline
+\textbf{Slice LUTs (\%)} & 0.69 & 0.38 & 0.21 & 0.12 & 0.08 & 0.06 \\
+\hline
+\textbf{Slice Registers (\%)} & 1.15 & 0.59 & 0.30 & 0.16 & 0.09 & 0.05 \\
+\hline
+
+\textbf{IO (\%)} & 347.8 & 194.2 & 117.4 & 79.0 & 59.8 & 50.2 \\
+\hline
+\textbf{Clocking (\%)} & 9.375 & 9.375 & 9.375 & 9.375 & 9.375 & 9.375 \\
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{6}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 64 & 32 & 16\\
+\hline
+\textbf{Slice LUTs (\%)} & 0.38 & 0.21 & 0.12 & 0.08 & 0.06 & 0.05 \\
+\hline
+\textbf{Slice Registers (\%)} & 0.59 & 0.30 & 0.16 & 0.09 & 0.05 & 0.04 \\
+\hline
+
+\textbf{IO (\%)} & 194.2 & 117.4 & 79.0 & 59.8 & 50.2 & 45.4 \\
+\hline
+\textbf{Clocking (\%)} & 9.375 & 9.375 & 9.375 & 9.375 & 3.125 & 3.125 \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{table}
+\caption{Resource Utilization of relu\_axis module}
+\label{tb:rerelu}
+
+\begin{center}
+\begin{tabular}{|l|*{7}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{7}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2 & 1\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 1024 & 512 & 256 & 128 & 64 & 32 & 16 \\
+\hline
+\textbf{Slice LUTs (\%)} & 0.33 & 0.18 & 0.10 & 0.05 & 0.03 & 0.02 & 0.02 \\
+\hline
+\textbf{Slice Registers (\%)} & 0.97 & 0.49 & 0.25 & 0.13 & 0.07 & 0.04 & 0.03 \\
+\hline
+
+\textbf{IO (\%)} & 450.2 & 245.4 & 143.0 & 91.8 & 66.2 & 53.4 & 47.0 \\
+\hline
+\textbf{Clocking (\%)} & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 \\
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{7}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 64 & 32 & 16 & 8 & 4 & 2 & 1\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 512 & 256 & 128 & 64 & 32 & 16 & 8 \\
+\hline
+\textbf{Slice LUTs (\%)} & 0.20 & 0.12 & 0.06 & 0.04 & 0.03 & 0.02 & 0.02 \\
+\hline
+\textbf{Slice Registers (\%)} & 0.47 & 0.24 & 0.12 & 0.07 & 0.04 & 0.02 & 0.02 \\
+\hline
+
+\textbf{IO (\%)} & 245.4 & 143.0 & 91.8 & 66.2 & 53.4 & 47.0 & 43.8 \\
+\hline
+\textbf{Clocking (\%)} & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 & 3.125 \\
+\hline
+
+\end{tabular}
+\end{center}
+\end{table}
+
+\newpage
+\subsection{Power Estimation}
+
+Power results were obtained for all implementable designs using power estimation tool in Vivado and depicted in Table \ref{tb:powerconv3}, 
+Table \ref{tb:powermax} and Table \ref{tb:powerrelu}. Here, wider bus widths resulted in higher dynamic power due to more simultaneous 
+transitions and greater logic activity.
+
+For conv3x3\_axis, total power increased from ~25.86 W (72-bit bus) to ~53 W (1024-bit bus). The maxpool2x2\_axis and relu\_axis followed 
+this pattern, with dynamic power dominating static power. Here, static power refers to the leakage power consumed by the \ac{FPGA} device
+ regardless of activity, whereas dynamic power reflects the power consumed by \ac{IO}s, \ac{DSP}s, \ac{BRAM}s, and other functional blocks, 
+ when the design is actively processing data.
+
+The junction temperature estimates remained below critical limits 25.278degreeCelsius in all cases except for 144-bit bus and 128-bit bus on conv3x3\_axis.
+
+A key challenge faced was the \ac{IO} pin limitation of the Kintex-7 device when using wide bus widths such as 1024 or 512 bits. In these cases, 
+the design could not be fully implemented and placed due to pin count violations. Therefore, power estimation was not feasible without implementation results.
+
+To address this, a plan is proposed to build an alternative wrapper that supports time-multiplexed bus sharing, thereby reducing \ac{IO} demands 
+while preserving data bandwidth through internal buffering and control logic.
+
+\newpage
+
+\begin{table}[tb]
+\caption{Power Estimation of conv3x3\_axis module}
+\label{tb:powerconv3}
+
+\begin{center}
+\begin{tabular}{|l|l|*{2}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \textbf{16} & \multicolumn{2}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 9 & 16 & 9\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 144 & 128 & 72 \\
+\hline
+\textbf{Total On-chip power (W)} & 53.0 & 44.7 & 25.9 \\
+\hline
+\textbf{Dynamic (\%)} & 94 & 96 & 98 \\
+\hline
+\textbf{Device Static (\%)} & 6 & 4 & 2 \\
+\hline
+\textbf{Junction Temperature (Celsius)} & 119.1 & 104.4 & 70.9 \\
+\hline
+
+
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[tb]
+\caption{Power Estimation of maxpool2x2\_axis module}
+\label{tb:powermax}
+
+\begin{center}
+\begin{tabular}{|l|*{3}{c|}|*{4}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH} & \multicolumn{3}{c|}{\textbf{16}} & \multicolumn{4}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 8 & 4 & 2 & 16 & 8 & 4 & 2\\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 128 & 64 & 32 & 128 & 64 & 32 & 16 \\
+\hline
+\textbf{Total On-chip power (W)} & 6.77 & 4.33 & 3.27 & 6.69 & 4.27 & 3.25 & 2.90 \\
+\hline
+\textbf{Dynamic (\%)} & 97 & 96 & 95 & 97 & 96 & 95 & 94 \\
+\hline
+\textbf{Device Static (\%)} & 3 & 4 & 5 & 3 & 4 & 5 & 6 \\
+\hline
+\textbf{Junction Temperature (Celsius)} & 37.0 & 32.7 & 30.8 & 36.9 & 32.6 & 30.8 & 30.2 \\
+\hline
+
+
+\end{tabular}
+\end{center}
+\end{table}
+
+
+\begin{table}[H]
+\caption{Power Estimation of relu\_axis module}
+\label{tb:powerrelu}
+
+\begin{center}
+\begin{tabular}{|l|*{5}{c|}}
+\hline
+
+\textbf{DATA\_WIDTH}  & \multicolumn{5}{c|}{\textbf{16}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 16 & 8 & 4 & 2 & 1 \\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 256 & 128 & 64 & 32 & 16 \\
+\hline
+\textbf{Total On-chip power (W)} & - & 10.46 & 5.92 & 4.40 & 3.34 \\
+\hline
+\textbf{Dynamic (\%)} & - & 98 & 97 & 96 & 95\\
+\hline
+\textbf{Device Static (\%)} & - & 2 & 3 & 4 & 5 \\
+\hline
+\textbf{Junction Temperature (Celsius)} & - & 43.6 & 35.5 & 32.8 & 30.9 \\
+\hline
+\textbf{DATA\_WIDTH}  & \multicolumn{5}{c|}{\textbf{8}} \\
+\hline
+\textbf{NUM\_ELEMENTS} & 16 & 8 & 4 & 2 & 1 \\
+\hline
+\textbf{BUS\_WIDTH (bits)} & 128 & 64 & 32 & 16 & 8 \\
+\hline
+\textbf{Total On-chip power (W)} & 9.73 & 5.71 & 4.33 & 3.34 & 2.88 \\
+\hline
+\textbf{Dynamic (\%)} & 98 & 97 & 96 & 95 & 94 \\
+\hline
+\textbf{Device Static (\%)} & 2 & 3 & 4 & 5 & 6 \\
+\hline
+\textbf{Junction Temperature (Celsius)} & 42.3 & 35.2 & 32.7 & 30.9 & 30.1 \\
+\hline
+
+
+\end{tabular}
+\end{center}
+\end{table}
+
+\newpage
+\section{Hardware-Software Co-design Strategy}
+This section elaborates the findings of hardware level simulation and verification of the hardware modules developed under hardware-software 
+co-design strategy. Modules were implemented in a parametrized manner in order to meet design requirements. Testing and simulation is carried 
+out with the Intel QuestaSim simulator provided specially for \ac{FPGA} design and simulation.
+
+\subsection{AXI Memory Mapped to Stream DMA Controller}
+\ac{AXI} Memory Mapped to Stream \ac{DMA} Controller facilitates the read functionality for the accelerator. In order to verify the correct 
+operation, various tests have been carried out. Under the test bench, the module was tested for full burst transactions, mixed full and 
+partial burst transactions, single partial burst and unaligned address transactions. The command line outputs for the verification is shown in the Figure \ref{fig:MM2S}.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5.5in]{Images/Chapter 3/MM2S.png}
+        \end{center}
+        \caption{Command line output of the read DMA controller testing}
+        \label{fig:MM2S}
+\end{figure}
+
+With the help of above-mentioned simulator, the data flow waveforms were obtained as shown in the Figure \ref{fig:MM2S_Waveforms}. This verifies 
+the correct operation of the read controller along with the control signals and hand shake conditions.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5.5in]{Images/Chapter 3/MM2S_Waveforms.png}
+        \end{center}
+        \caption{Waveform diagram of the read DMA controller simulation}
+        \label{fig:MM2S_Waveforms}
+\end{figure}
+
+\subsection{AXI Stream to Memory Mapped DMA Controller}
+\ac{AXI} Stream to Memory Mapped \ac{DMA} Controller facilitates the write functionality for the data coming out of the accelerator. Same 
+as in the read controller, in order to verify the correct operation, various tests have been carried out. Under the test bench, the 
+module was tested for full burst transactions, mixed full and partial burst transactions, single partial burst and unaligned address 
+transactions. The command line outputs for the verification is shown in the Figure \ref{fig:S2MM}.
+
+
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5.5in]{Images/Chapter 3/S2MM.png}
+        \end{center}
+        \caption{Command line output of the write DMA controller testing}
+        \label{fig:S2MM}
+\end{figure}
+
+\subsection{AXI Lite Control Interface}
+In this section, it shows the outputs of the \ac{AXI}-Lite accelerator control interface simulation where configuration register 
+read and write operations were simulated. In the Figure \ref{fig:ControllerInterface} and Figure \ref{fig:ControllerInterfaceWV}, 
+it shows the command line output and the waveform diagrams of the operation of the control interface respectively.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5.5in]{Images/Chapter 3/ControlInterface.png}
+        \end{center}
+        \caption{Command line output of the \ac{AXI}-Lite control interface}
+        \label{fig:ControllerInterface}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5.5in]{Images/Chapter 3/ControlInterface_Waveforms.png}
+        \end{center}
+        \caption{Waveform diagram of the \ac{AXI}-Lite control interface simulation}
+        \label{fig:ControllerInterfaceWV}
+\end{figure}
+
+\newpage
+
+\section{Hardware Implementation}
+The initial and most critical verification step involved confirming successful device identification by the operating system. 
+This was accomplished by executing the lspci command in the terminal, which successfully identified the KC705 board from the 
+host \ac{pc}, as shown in the output presented in Figure \ref{fig:cmd}. This result confirms that the hardware is correctly seated 
+and the foundational software layer can recognize the device, paving the way for more complex data transfer and control operations.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/cmd.JPG}
+        \end{center}
+        \caption{Verification Process of the Kintex KC705 Evaluation Board with the Host PC}
+        \label{fig:cmd}
+\end{figure}
+
+Then \ac{PCIe} \ac{DMA} streaming test was conducted successfully and the Figure \ref{fig:cmd} shows the result.
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/Screenshot1.png}
+        \end{center}
+        \caption{PCIe DMA Streaming Test Result}
+        \label{fig:PCIe_DMA_test}
+\end{figure}
+
+After the \ac{PCIe} \ac{DMA} streaming test, the \ac{PCIe} \ac{DMA} memory mapped write read test was conducted. 
+The result shown in the Figure \ref{fig:PCIe_DMA_write_read_test} confirm the successful completion of the test.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/Screenshot2.png}
+        \end{center}
+        \caption{PCIe DMA Memory Mapped Write-Read Test Result}
+        \label{fig:PCIe_DMA_write_read_test}
+\end{figure}
+
+\subsubsection{Debugging with the ILA core}
+Debugging with an \ac{ILA} 
+core is the process of using a built-in hardware tool on an \ac{FPGA} to observe and capture the real-time behavior 
+of internal signals within a design while it is running on the hardware. This \ac{ILA} core is used during the hardware 
+implementation to observe convolution data flow for error handling, and Figures \ref{fig:cnv_ILA}, \ref{fig:cnv_ILA1}, \ref{fig:cnv_ILA2}, \ref{fig:cnv_ILA3} show the process 
+of debugging the convolution module.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/cnv0.png}
+        \end{center}
+        \caption{Debugging of Convolution Module using ILA core}
+        \label{fig:cnv_ILA}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/cnv1.png}
+        \end{center}
+        \caption{Debugging of Convolution Module using ILA core}
+        \label{fig:cnv_ILA1}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/cnv2.png}
+        \end{center}
+        \caption{Debugging of Convolution Module using ILA core}
+        \label{fig:cnv_ILA2}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 3/cnv3.png}
+        \end{center}
+        \caption{Debugging of Convolution Module using ILA core}
+        \label{fig:cnv_ILA3}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% END OF FILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

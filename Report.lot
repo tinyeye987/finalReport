@@ -1,0 +1,17 @@
+\gdef \the@ipfilectr {@-1}
+\gdef \the@ipfilectr {}
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Personal Contributions for Milestones}}{14}{table.caption.47}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Comparative Performance Metrics}}{45}{table.caption.82}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Timing analysis on conv3x3\_axis module}}{47}{table.caption.86}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Timing analysis on maxpool2x2\_axis module}}{47}{table.caption.87}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Timing analysis on relu\_axis module}}{47}{table.caption.88}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Resource Utilization of conv3x3\_axis module}}{48}{table.caption.90}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Resource Utilization of maxpool2x2\_axis module}}{49}{table.caption.91}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Resource Utilization of relu\_axis module}}{49}{table.caption.92}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Power Estimation of conv3x3\_axis module}}{51}{table.caption.93}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Power Estimation of maxpool2x2\_axis module}}{51}{table.caption.94}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Power Estimation of relu\_axis module}}{51}{table.caption.95}%
+\addvspace {10\p@ }

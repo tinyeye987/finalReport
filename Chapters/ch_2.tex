@@ -1,0 +1,828 @@
+\chapter{Implementation}\label{cha:Implementation}
+
+\section{U-Net Model Implementation}
+\subsection{Dataset and Task Definition}
+
+The implementation utilized the MICCAI \ac{BraTS} 2020 training dataset, comprising 369 multi-institutional, 
+pre-operative \ac{MRI} scans of patients with gliomas. Each patient scan includes four co-registered MRI 
+modalities: T1-weighted (T1), T1-weighted contrast-enhanced (T1ce), T2-weighted (T2), and Fluid-Attenuated 
+Inversion Recovery (FLAIR). The ground truth annotations provide segmentations for three distinct tumor 
+sub-regions: necrotic and non-enhancing tumor core (NET, Label 1), peritumoral edema (ED, Label 2), and 
+gadolinium-enhancing tumor (ET, Label 4). For multi-class segmentation purposes, the ET label was remapped 
+from 4 to 3, creating a contiguous class set [0,1,2,3] to facilitate standard categorical cross-entropy computation.
+
+\subsection{Dimensional Approach and Hardware Considerations}
+
+While \ac{MRI} inherently produces volumetric data, this research adopted a \ac{2D}-centric framework for brain tumor 
+segmentation, motivated by deliberate hardware deployment considerations. \ac{FPGA} inference systems typically possess 
+limited memory bandwidth and computational resources compared to \ac{GPU} platforms, making full \ac{3D} volumetric processing 
+challenging for real-time embedded deployment. The \ac{2D} arrangement operates within \ac{FPGA} resource constraints, enables 
+rapid prototyping, and facilitates training dataset expansion through disaggregation of \ac{3D} volumes into individual 
+slices, significantly increasing the number of training samples available to the network.
+
+However, early experiments with standard \ac{2D} implementations revealed fundamental weaknesses, particularly lack of 
+contextual sensitivity that exposed the network to imaging artifacts and difficulty distinguishing true anatomical 
+structures from noise. These diagnostic findings motivated the development of a \ac{2.5D} approach that provides local 
+volumetric context while maintaining the computational efficiency of \ac{2D} operations. This hybrid strategy represents 
+an optimal compromise between the full spatial awareness of \ac{3D} methods and the hardware feasibility of \ac{2D} 
+implementations, specifically tailored for resource-constrained \ac{FPGA} deployment.
+
+\subsection{Experimental Setup and Model Variants}
+
+To systematically isolate the impacts of preprocessing sophistication and dimensional representation, three 
+experimental configurations were designed:
+
+\begin{itemize}
+	\item M1 (Baseline \ac{2D} U-Net): This model established baseline performance and served as a diagnostic instrument to identify failure modes of standard approaches. It was trained on 3-channel (128×128×3) 2D slices produced by a simplified preprocessing pipeline employing standard MinMaxScaler normalization. The baseline implementation revealed critical limitations including insufficient tumor boundary delineation and susceptibility to intensity variations across different scanner acquisitions.
+
+	\item M2 (\ac{2.5D} U-Net): This model tested the hypothesis that providing local 3D context improves segmentation performance without incurring the full computational cost of volumetric processing. It utilized the advanced preprocessing pipeline and employed 9-channel (128×128×9) inputs, where each training sample comprises three MRI modalities from three consecutive axial slices: the slice immediately above (i-1), the center slice (i), and the slice immediately below (i+1). This arrangement provides the spatial contextual information essential for distinguishing genuine anatomical structures from imaging artifacts.
+
+	\item M3 (Advanced \ac{2D} U-Net): This model served as the direct controlled comparison to M2, designed to determine whether the advanced preprocessing pipeline alone was sufficient for high performance without the added complexity of multi-slice inputs. It was trained using the identical advanced preprocessing pipeline as M2 but with standard 3-channel (128×128×3) single-slice inputs.
+
+\end{itemize}
+
+\subsection{Advanced Preprocessing Pipeline}
+
+The core methodological innovation lies in a multi-stage preprocessing pipeline designed to create a standardized, 
+information-rich dataset that addresses the inherent variability in multi-parametric MRI acquisitions. 
+Inconsistencies in acquisition parameters and scanner vendors lead to significant intensity shifts across patients, 
+necessitating rigorous normalization procedures.
+
+Modality-Specific Percentile Normalization: To establish robust and consistent intensity distributions across 
+all patients, each modality underwent percentile-based normalization to the [0,1] range. Intensity values were 
+clipped based on their percentile distribution within the non-zero brain region, with clipping ranges set to the 
+1st and 99th percentiles for T1ce and T2 modalities. For the typically noisier FLAIR modality, a more aggressive 
+clipping strategy was employed using the 0.5th and 99.5th percentiles to mitigate excessive noise sensitivity. The 
+normalization was performed using the Equation \ref{eq:norm}.
+
+\begin{equation}
+V_{\text{norm}} = \frac{V_{\text{clipped}} - P_{\text{low}}}{P_{\text{high}} - P_{\text{low}} + \varepsilon}
+\label{eq:norm}
+\end{equation}
+
+where,  
+
+
+\begin{itemize}
+    \item $V_{\text{norm}}$ : Normalized value (scaled between 0 and 1)  
+    \item $V_{\text{clipped}}$ : Input value after clipping to the range [$P_{\text{low}}$, $P_{\text{high}}$]  
+    \item $P_{\text{low}}$ : Lower bound (Minimum reference value)  
+    \item $P_{\text{high}}$ : Upper bound (Maximum reference value)  
+    \item $\varepsilon$ : Small positive constant added to prevent division by zero  
+\end{itemize}
+
+
+
+\subsection{Tumor Signal Enhancement}
+
+Given the severe class imbalance inherent in medical image segmentation (where background pixels typically 
+comprise 95-99\% of image content), a signal enhancement strategy was implemented to amplify tumor region 
+visibility. Using the ground truth segmentation mask, pixel intensities within tumor regions were multiplied by a 
+factor of 1.5, while background regions were left unchanged. Subsequently, gamma correction 
+with $\gamma=2.0$ was applied to further increase contrast within the enhanced tumor regions, 
+making boundary transitions more pronounced and facilitating gradient-based learning.
+
+Dynamic Tumor-Centric Cropping: To reduce computational burden and focus model attention on clinically relevant 
+anatomical regions, a 128×128×128 sub-volume was extracted from each patient's full brain scan. The geometric 
+center of each tumor was estimated from the ground truth segmentation mask, and the crop was centered on this 3D 
+bounding box. This strategy resulted in constant input dimensions while preserving necessary anatomical context 
+and eliminating irrelevant background tissue that would otherwise dilute the learning signal.
+
+Slice Generation Strategy: From the processed 128×128×128 volumes, training slices were generated according to the 
+model variant. For the Advanced \ac{2D} Model (M3), a 3-channel slice was created by stacking the three modalities 
+(FLAIR, T1ce, T2) for each axial plane. For the 2.5D Model (M2), a 9-channel slice was constructed by concatenating 
+the three modalities from the preceding slice (i-1), center slice (i), and subsequent slice (i+1), providing local 
+volumetric context that proved critical for distinguishing true anatomical structures from imaging artifacts.
+
+\subsection{Dataset Organization and Patient-Wise Splitting}
+
+To ensure valid and unbiased evaluation while preventing information leakage, a rigorous patient-wise splitting 
+strategy was implemented before any data processing occurred. The master list of 369 patient IDs was divided into 
+training (70\%), validation (15\%), and test (15\%) sets using stratified random sampling. This methodology 
+guarantees that all slices from a given patient are confined to a single partition (train, validation, or test), 
+preventing the model from being evaluated on data from patients it encountered during training—a critical 
+consideration that ensures accurate estimation of generalization capability and prevents artificially inflated 
+performance metrics.
+
+\subsection{Network Architecture Design}
+
+A modified U-Net architecture served as the foundation for all experiments, designed with explicit consideration 
+for hardware deployment constraints. The architecture was specifically engineered with "FPGA-friendly" 
+characteristics that facilitate efficient mapping onto reconfigurable hardware.
+
+The same base architecture was employed across all three experimental configurations, with the sole 
+modification being the input layer's channel dimension: 3 channels for standard \ac{2D} models (M1, M3) and 9 
+channels for the \ac{2.5D} variant (M2). This controlled experimental design enables fair comparison and isolation 
+of the impact of preprocessing sophistication versus dimensional representation.
+
+
+
+\subsection{Training Strategy and Optimization}
+
+All models were trained using an identical, robust strategy specifically tailored to address the challenges of 
+medical image segmentation:
+
+Composite Loss Function: To combat severe class imbalance, a hybrid loss function combining Dice Loss and Focal Loss 
+was employed. Dice Loss directly optimizes for segmentation overlap and encourages accurate overall tumor shape 
+prediction, particularly effective for smooth internal tumor regions. 
+Focal Loss ($\gamma=2.0$, $\alpha=0.25$) dynamically focuses the model's 
+attention on hard-to-classify pixels, particularly at tumor boundaries where intensity transitions 
+are subtle. The focal loss down-weights well-classified examples, allowing the network to concentrate 
+learning capacity on challenging boundary regions where precise delineation is clinically critical.
+
+Optimization Configuration: The Adam optimizer was employed with an initial learning rate of 1e-4, a widely 
+adopted standard for medical imaging tasks that provides adaptive per-parameter learning rates and momentum. 
+Batch sizes were selected based on available \ac{GPU} memory, typically 16-32 samples per batch, providing sufficient 
+gradient estimate stability while enabling reasonable training throughput.
+
+Evaluation Metrics and Callbacks: The primary metric for
+evaluation was the Tumor Dice Score, a custom metric
+calculating the Dice coefficient for only the foreground
+tumor classes (1, 2, and 3). This provides an honest
+measure of clinically relevant performance. The training
+process was managed by a suite of three callbacks,
+all monitoring the validation Tumor Dice Score: ModelCheckpoint
+to save the best-performing model, ReduceLROnPlateau
+to adapt the learning rate upon stagnation,
+and EarlyStopping to conclude training efficiently
+and prevent overfitting.
+
+
+\subsection{Implementation Considerations for Hardware Deployment}
+
+Throughout the design process, explicit consideration was given to the eventual \ac{FPGA} deployment of the trained 
+models. The architectural choices were 3×3 convolutions, ReLU activations, power-of-two feature dimensions, and 
+upsampling-based decoder which directly align with the hardware acceleration techniques. The \ac{2.5D} approach provides 
+a practical compromise between the contextual awareness necessary for accurate segmentation and the 
+memory/computational constraints of embedded inference systems. The preprocessing pipeline, while computationally 
+intensive during training, produces normalized, standardized inputs that simplify hardware implementation by avoiding 
+the need for on-device normalization logic and reducing dynamic range requirements for fixed-point arithmetic 
+implementations. 
+
+\section{Hardware architecture}
+In this research, separated hardware implementation and evaluation of the fundamental building blocks of the U-Net architecture are carried out. 
+The operations of interest include conv3x3, maxpool2x2, ReLU, upconv2x2 and conv1x1 which when combined are essentially the building blocks of 
+encoder-decoder models like U-Net. All of these operations have been designed as single hardware modules with the system Verilog hardware description 
+language. These designs are formulated and collected in the Vivado Design Suite and more notably in pipelined data flow and resource efficient designs 
+suitable in \ac{FPGA} application. All the modules are verified in their functional aspect by means of the simulation process in the Intel QuestaSim environment
+that proves both proper functioning and expected propagation of information
+through consecutive stages of the pipeline. This architecture with simulation verified modules forms a backstone to architecting a scalable and reconfigurable 
+U-Net accelerator in hardware.
+
+Each of the developed hardware modules were wraped around an \ac{AXI} Stream wrapper to enable 
+standardized data communication. It is designed to the \ac{AXI} Stream protocol where the received 
+data is readable via slave \ac{AXI} Stream interface and the processed data is sent through master 
+\ac{AXI} Stream interface. Communication between the processing blocks takes place through the pipeline, 
+where dedicated control signals control the flow of data as well as the start and stop points of 
+streaming, thus, making the communication synchronized. 
+
+The state machine determines the behaviour of data-processing within each module and the module is 
+defined by further sub-stages. The conv3x3 module has three states; IDLE, where the conv3x3 module 
+requests kernel data; LOAD\_KERNEL, where the kernel is loaded concurrently with the input feature 
+map and output feature map requests and STREAM\_DATA, where the data is streamed and is computed. 
+The maxpool2x2 and {ReLU} primitives utilise a simpler two-state machine design taking the forms 
+of IDLE (in which input and output feature map requests are issued), and STREAM\_DATA (in which data 
+streaming occurs). Such state-based design allows effective work with data, depending on the operation 
+of a particular module.
+
+The functionality of each of the modules has been verified systematically through versatile test benches. 
+Those test benches consisted of reusable tasks involving resetting the system, initializing kernel 
+parameters, loading input images, dispatching kernels and images to the design under test, capturing 
+output results, running a software reference function and comparing the results to verify them. The 
+outcome of the resulting testing environment was both holistic and well organized thus encouraging 
+rectification of any possible errors.
+
+All the simulations were performed on Intel Questa Sim platform in the Ubuntu environment. Simulation 
+results, including functional verification and timing analysis, were systematically collected, and the 
+corresponding performance metrics are discussed in chapter \ref{cha:result}.
+
+\newpage
+\subsection{Convolution 3x3 Module}
+
+The conv3x3 module processes input image data in the form of segments, where each row is divided into smaller 
+fixed-length segments for efficient streaming and pipelined computation. The convolution operation is executed 
+in four primary pipeline stages as illustrated in Figure \ref{fig:conv3}, each tailored to progressively build 
+towards the final result while maximizing throughput. 
+
+In Pipeline 1, the module takes one row of the kernel at a time and performs element-wise multiplication between 
+the kernel elements and the corresponding elements in the current segment of the input. These intermediate products 
+are stored in temporary array named mul\_result\_r. This stage is repeated for all segments of each input row, and 
+the partial results are stored in their respective arrays.
+
+In Pipeline 2, the module adds the first two rows of the intermediate result array mul\_result\_r, and stores the 
+sum in a new array named add\_result\_s1\_r. At this stage, mul2add\_result\_r, which copies the multiplication 
+results of the third kernel row. The reason for splitting the addition is to balance the computation and enable
+parallel processing between different stages. 
+
+Pipeline 3 then performs the final addition between add\_result\_s1\_r and mul2add\_result\_r, which completes the 
+convolution accumulation for that particular window, and the result is stored in the final array add\_result\_s2\_r. 
+
+The final stage, Pipeline 4, ensures synchronization of the data flow by waiting until three full rows of segments 
+have been processed. Only when a complete 3×3 window is available across three rows and three segments, the valid 
+convolution output is extracted from the add\_result\_s2\_r array. This pipeline model supports parallelism across 
+segments, where each stage can operate on different data concurrently once the initial latency is overcome, thus 
+providing a high-throughput convolution engine for image or feature map processing.
+
+\begin{figure}[H]
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/conv3x3.PNG}
+        \end{center}
+        \caption{Convolution 3x3 Module Block Diagram}
+        \label{fig:conv3}
+\end{figure}
+
+
+\subsection{Max-pooling 2x2 Module}
+The maxpool2x2 module is designed to perform max-pooling on 2x2 windows specified on an input feature map. 
+In order to support high rate of throughput and streaming input alignment, the design has a multi-stage, 
+pipeline-based architecture computing the window-wise maximum in an iterative manner. The input data come 
+in the form of a segment vector in\_vec and are mapped to position within a segment by seg\_idx and to row 
+position across the image by row\_idx. There are two main phases into which the pooling pipeline is divided 
+as in Figure \ref{fig:Maxpool 2x2 Block Diagram}.
+
+Pipeline 1 is used to compare consecutive pairs horizontally in the same row. The maximum is stored in max\_seg 
+vector, reducing the horizontal dimension by two. When row\_idx is even, values in max\_seg are copied into the 
+first half of the intermediate buffer max\_row. When the row\_idx is odd, values in max\_seg are copied into the 
+second half of max\_row. It is a place to gather the horizontally attained maxima that will be integrated with the 
+vertical comparisons in Pipeline 2.
+
+Pipeline 2 performs the elementwise vertical comparison between the two rows stored in max\_row, i.e. maxpool\_result. 
+This is an accumulation of the maximum in the 2x2 window and passes this to the output via out\_vec\_o. The control 
+variables, max\_row\_valid, and maxpool\_seg\_result\_valid are used to remain in sync and ensure that the outputs 
+of a valid max-pooling output are available.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/maxpool.PNG}
+        \end{center}
+        \caption{Maxpool 2x2 Block Diagram}
+        \label{fig:Maxpool 2x2 Block Diagram}
+\end{figure}
+
+\newpage
+\subsection{ReLU Module}
+
+\ac{ReLU} unit represents the Rectified Linear Unit activation function commonly integrated into neural networks as a mean 
+of adding non- linear behaviour as it preserves information about positive values and throws out the negative ones. 
+
+With the aid of a compact look-up table, individual elements of the input vector are compared for negativity. 
+During the operation, an element happens to be negative, is rewritten by 0; otherwise, the input remains intact 
+as it is. The output part entails the suppression of any negative value and it is automatically accessible as out\_vec 
+at the end of the pipeline stage. Its ease of operation, which is coupled with its minimal cost of hardware deployment, 
+enables its realisation at minimum resource cost. 
+
+
+\subsection{upconv2x2 Module}
+
+The up-convolution module is a critical component 
+in the decoder path of the U-Net architecture. Unlike standard convolution that maintains or reduces spatial 
+dimensions, up-convolution performs learnable upsampling, increasing the spatial resolution of feature maps 
+while simultaneously transforming their semantic content. This module enables the decoder to progressively 
+reconstruct high-resolution segmentation outputs from the compressed bottleneck representations.
+
+\subsubsection{Module Operation and State Machine}
+The up-convolution module operates through a finite state machine \ac{FSM} with four distinct states, as 
+illustrated in Figure \ref{fig:upconv 2x2 Block Diagram}. This state-based control enables efficient coordination of memory operations, 
+computational stages, and data flow management.
+
+IDLE State:
+The module begins in the IDLE state, awaiting initiation signals from the system controller. In this state,
+the module is ready to accept new configuration parameters and input data. The module remains in IDLE until 
+a kernel memory request signal (kernel\_mem\_req) is asserted, indicating that kernel weights need to be 
+loaded for the upcoming up-convolution operation.
+
+LOAD\_KERNEL\ State:
+Upon receiving the kernel memory request, the FSM transitions to the LOAD\_KERNEL\ state. During this state, 
+the module reads the learned transposed convolution kernel weights from external memory \ac{DDR} through the 
+Weight \ac{DMA} interface. The kernel coefficients are stored in on-chip \ac{BRAM} for rapid access during 
+the subsequent computation phases. For a 2×2 transposed convolution (the configuration shown in the diagram), 
+the kernel consists of four weight values arranged in a 2×2 matrix. These weights are learned during neural 
+network training. The transition from LOAD\_KERNEL to the next state occurs when the memory read completion signal 
+(in\_mem\_req) is asserted, along with the output memory request signal (out\_mem\_req), indicating that 
+both kernel loading is complete and the output buffer is ready to receive results.
+
+UPCONV\_R1\ State (Stage 1):
+The first computational stage performs the initial phase of transposed convolution processing. The operation 
+proceeds in two steps as shown in Figure \ref{fig:upconv 2x2 Block Diagram}.
+In the first stage, the input vector (in\_vec) is multiplied element-wise by the kernel matrix, producing two 
+intermediate result vectors: mul\_result\_r1 and mul\_result\_r2. The in\_vec represents a row of the compressed 
+feature map, while the kernel contains the learned weights that determine how input values are distributed 
+during upsampling. Each element in in\_vec is multiplied by all kernel elements, generating spatially expanded 
+output blocks.
+These multiplication results are then copied to two destination matrices: mul\_result\_r1 is copied to 
+upconv\_r1, and mul\_result\_r2 is copied to upconv\_r2. The upconv\_r1 matrix contains the first row of the 
+upsampled output and is immediately directed to the output path. The upconv\_r2 matrix stores intermediate 
+results needed for Stage 2 processing.
+The module transitions to UPCONV\_R2 state when the row vector valid signal (row\_vec\_valid\_cp\_o) is asserted 
+from Stage 1, indicating that the first-stage processing is complete and intermediate results are ready for 
+the second stage.
+UPCONV\_R2 State (Stage 2):
+In the second stage, the upconv\_r2 matrix from Stage 1 is copied to the upconv\_r2\_cp matrix for output. This 
+stage completes the generation of the second row of the upsampled feature map. When the copy operation is 
+complete, the row\_vec\_valid\_cp\_o signal is asserted to indicate that the vector is ready and can be consumed 
+by downstream modules.
+The \ac{FSM} remains in UPCONV\_R2 until the output memory request done signal (out\_mem\_req\_done\_i) is asserted, 
+confirming that all upsampled data has been successfully written to the output buffer. The module then 
+transitions back to IDLE state, ready for the next up-convolution operation.
+
+\begin{figure}[H]
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/upconv.png}
+        \end{center}
+        \caption{upconv 2x2 Block Diagram}
+        \label{fig:upconv 2x2 Block Diagram}
+\end{figure}
+
+
+\subsection{AXI Stream Wrapper and Test Benches}
+
+Each of the developed hardware modules were wraped around an \ac{AXI} Stream wrapper to enable standardized data communication. 
+It is designed to the \ac{AXI} Stream protocol where the received data is readable via slave \ac{AXI} Stream interface 
+and the processed data is sent through master \ac{AXI} Stream interface. Communication between the processing blocks takes 
+place through the pipeline, where dedicated control signals control the flow of data as well as the start and stop points 
+of streaming, thus, making the communication synchronized. 
+
+The state machine determines the behaviour of data-processing within each module and the module is defined by further 
+sub-stages. The conv3x3 module has three states; IDLE, where the conv3x3 module requests kernel data; LOAD\_KERNEL, 
+where the kernel is loaded concurrently with the input feature map and output feature map requests and STREAM\_DATA, 
+where the data is streamed and is computed. The maxpool2x2 and {ReLU} primitives utilise a simpler two-state machine 
+design taking the forms of IDLE (in which input and output feature map requests are issued), and STREAM\_DATA 
+(in which data streaming occurs). Such state-based design allows effective work with data, depending on the operation 
+of a particular module.
+
+The functionality of each of the modules has been verified systematically through versatile test benches.
+ Those test benches consisted of reusable tasks involving resetting the system, initializing kernel parameters, 
+ loading input images, dispatching kernels and images to the design under test, capturing output results, running 
+ a software reference function and comparing the results to verify them. The outcome of the resulting testing 
+ environment was both holistic and well organized thus encouraging rectification of any possible errors.
+
+All the simulations were performed on Intel Questa Sim platform in the Ubuntu environment. Simulation results, 
+including functional verification and timing analysis, were systematically collected, and the corresponding 
+performance metrics are discussed in chapter \ref{cha:result}.
+
+\subsection{Encoder Block Module}
+The encoder block represents a higher-level abstraction that combines the fundamental building blocks 
+(conv3x3, ReLU, and max-pooling modules) into a reusable computational unit. This modular design approach enables systematic 
+construction of the complete U-Net architecture through instantiation of multiple encoder blocks at different stages of the 
+network. The encoder block has been designed as a self-contained processing unit with dual \ac{AXI} Stream interfaces, facilitating 
+seamless integration into the overall U-Net dataflow architecture.
+
+\subsubsection{Encoder Block Architecture}\label{encoder}
+The encoder block implements the standard encoding pattern commonly found in U-Net architectures: two consecutive 3×3 
+convolutions each followed by ReLU activation, with an integrated max-pooling operation for spatial downsampling. The block 
+diagram of the encoder architecture is shown in Figure \ref{fig:Encoder Block Diagram}. The internal structure consists of six primary processing stages 
+arranged in a pipeline, with dual-output capability supporting both the skip connection path and the downsampled forward path.
+
+\textbf{Stage 1}: First Convolution Layer
+The encoder receives two input streams through separate \ac{DMA} interfaces:
+
+Input Stream: Carries the feature map data from the previous layer (or original input image for the first encoder)
+
+Weight \ac{DMA}: Provides the learned kernel weights for the convolutional operations
+
+The input feature map enters through the Input Stream interface and is processed by the first conv3x3 module. This 
+convolutional layer applies learned kernel weights to extract spatial features from the input data. The conv3x3 module 
+operates in a fully pipelined manner, processing input tiles and generating intermediate feature maps. The dual-input 
+architecture allows for dynamic weight loading, enabling reconfiguration of the encoder block for different U-Net layers 
+or models without requiring hardware reprogramming.
+
+\textbf{Stage 2}: First Activation Layer
+
+The output from the first convolution immediately passes through a ReLU activation module. This non-linear activation function 
+introduces representational capacity to the network by zeroing negative values while preserving positive activations, enabling 
+the network to learn complex feature hierarchies essential for accurate segmentation.
+
+\textbf{Stage 3}: Data Reordering Module
+
+Following the first activation, the feature maps pass through a Data Reordering Module. This module serves multiple 
+critical functions in the encoder pipeline:
+
+Overlap Buffer Management: Since each subsequent 3×3 convolution requires access to neighboring pixels for computing the 
+output at any given position, the data reordering module manages the overlap buffer that stores border pixels from previously 
+processed tiles. This buffering mechanism ensures spatial continuity across tile boundaries when processing large feature 
+maps in a streaming fashion by creating repeated data to send to the seconf convolution.
+
+Pipeline Control: The reordering module manages data valid signals and pipeline control, coordinating the flow of feature map 
+data through the subsequent processing stages while maintaining proper synchronization.
+
+\textbf{Stage 4}: Second Convolution Layer
+
+Following the data reordering module, the feature maps undergo a second conv3x3 operation. This convolution layer further 
+refines the extracted features, increasing the receptive field and enabling the network to capture more complex spatial 
+patterns. Like the first convolution, this stage utilizes kernel weights provided through the Weight DMA interface, allowing 
+for independent parameterization of each convolutional layer.
+
+\textbf{Stage 5}: Second ReLU Activation
+
+The output of the second convolution passes through another ReLU activation module. This activation operates identically to 
+the first ReLU stage, applying element-wise thresholding to introduce non-linearity. The dual Conv-ReLU pattern is a hallmark 
+of U-Net encoder blocks, providing sufficient depth for effective feature learning while maintaining computational efficiency 
+suitable for \ac{FPGA} implementation.
+
+\textbf{Stage 6}: Max-Pooling Engine
+
+A distinguishing feature of this encoder block implementation is the integrated max-pooling operation. Following the second 
+ReLU activation, the feature maps are processed by a 2×2 max-pooling engine that performs spatial downsampling. The max-pooling 
+module samples the maximum value from each 2×2 window, effectively reducing the spatial dimensions by half in both width and 
+height while preserving the most prominent features.
+This integrated max-pooling design provides several architectural advantages:
+
+Reduced Inter-Block Data Movement: By incorporating downsampling within the encoder block, the amount of data that must be 
+transferred between encoder stages is reduced by 75\% (due to the 2× reduction in both dimensions)
+
+Simplified System Integration: External modules do not need to implement separate downsampling operations between encoder blocks
+Optimized Pipeline Flow: The max-pooling operation can be tightly coupled with the preceding ReLU stage, potentially sharing 
+control logic and reducing overall latency
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/OverallControl-Encoder_Block.drawio.png}
+        \end{center}
+        \caption{Encoder Block Diagram}
+        \label{fig:Encoder Block Diagram}
+\end{figure}
+
+
+\subsection{Decoder Block Module}
+The decoder block represents the complementary processing unit to the encoder block which is implementing the upsampling 
+path of the U-Net architecture. While the encoder progressively compresses spatial information while expanding 
+feature depth. The decoder performs the inverse operation which is reconstructing high-resolution feature maps by combining 
+upsampled features with skip connections from the corresponding encoder stages. The decoder block has been designed 
+with the same modular, streaming-oriented philosophy as the encoder, utilizing AXI Stream interfaces for seamless 
+integration into the complete U-Net dataflow architecture.
+
+subsubsection{Decoder Block Architecture}
+The decoder block implements a similar processing pipeline as the encoder, consisting of six primary 
+processing stages as shown in Figure \ref{fig:Decoder Block Diagram}. The architecture is specifically designed to handle two input 
+streams: the upsampled feature maps from the previous decoder stage (or bottleneck) and the high-resolution 
+skip connection features from the corresponding encoder stage. This dual-input structure is fundamental to U-Net's 
+ability to combine coarse semantic information with fine-grained spatial details.
+
+\textbf{Stage 1}: Up-Convolution
+
+The decoder pipeline begins with an convolution operation. 
+This module receives feature maps from the previous decoder stage (or from the bottleneck layer for the first decoder 
+block) through the primary input DMA interface. The up-convolution engine performs spatial upsampling by a factor of 2 
+in both dimensions, effectively doubling the spatial resolution of the feature maps while typically reducing the channel 
+depth by half.
+ 
+\textbf{Stage 2}: First ReLU Activation
+
+Following the convolution, the first ReLU activation module introduces non-linearity into the upsampled features. 
+This activation serves to threshold the upsampled feature maps, zeroing any negative values produced by the transposed 
+convolution operation. The ReLU implementation is identical to that used in the encoder blocks, maintaining consistency 
+across the architecture and simplifying verification and validation processes.
+
+\textbf{Stage 3}: Data Reordering Module
+
+\textbf{Stage 4}: Second Convolution Layer
+
+After concatenating the upsampled and skip connection features, the combined feature maps pass through a standard 
+3×3 convolution operation. This convolution layer serves to blend and refine the concatenated features, learning 
+optimal combinations of the semantic decoder information and spatial encoder details. The convolution module 
+(Convolution Engine) is architecturally identical to those used in the encoder blocks, implementing the same 
+pipelined tile-based processing with configurable kernel weights and channel depths.
+
+\textbf{Stage 5}: Second ReLU Activation
+
+Following the second convolution, another \ac{ReLU} activation introduces non-linearity. This activation operates 
+identically to the first \ac{ReLU} stage, applying the element-wise thresholding operation to the convolved feature 
+maps. The dual Conv-ReLU pattern mirrors the encoder block structure, maintaining architectural symmetry in the 
+U-Net design.
+
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/OverallControl-Decoder_Block.drawio.png}
+        \end{center}
+        \caption{Decoder Block Diagram}
+        \label{fig:Decoder Block Diagram}
+\end{figure}
+
+\subsection{Overall Control Logic}
+
+The complete U-Net hardware accelerator is implemented as a heterogeneous system combining programmable 
+logic (\ac{FPGA} fabric) with a host processing system, connected through a \ac{PCIe} interface. The architecture 
+follows a hierarchical organization. This section describes the overall system 
+architecture, data flow, and control mechanisms that coordinate the encoder and decoder blocks to perform 
+complete U-Net inference.
+
+\subsubsection{System Architecture Overview}
+The overall system architecture is illustrated in Figure \ref{fig:Overall Control Logic Block Diagram}. The accelerator consists of four primary 
+encoder layers, a bottleneck layer, and four corresponding decoder layers, arranged in the U-shaped topology. 
+The system is partitioned into two distinct implementation domains. which are:
+
+\textbf{Programmable Logic (PL) Domain:}
+
+The FPGA fabric hosts all computational blocks including the four encoder layers, the bottleneck processing 
+unit, and the four decoder layers. This domain implements the complete U-Net inference datapath with 
+custom-designed, pipelined hardware modules optimized for high-throughput, low-latency operation. The PL 
+domain also contains the overall control logic unit that control the execution of the system and manages 
+data movement between processing stages.
+
+\textbf{Processing System (PS) Domain: }
+
+The PS handles high-level system management tasks including initialization, configuration loading, and 
+coordination with the host software through the \ac{PCIe} interface. The host computer triggers 
+inference operations, provides input images, receives segmentation results, and monitors system status 
+through the \ac{PCIe} interface.
+
+\subsubsection{Data Flow Architecture}
+The system implements a streaming dataflow architecture where feature maps flow sequentially through the 
+encoder path, bottleneck, and decoder path with minimal intermediate buffering.
+
+\textbf{Input Path:}
+
+Input \ac{MRI} images are transferred from the host computer through the \ac{PCIe} interface to DDR memory. The 
+Input \ac{DMA} controller reads the image data from DDR and streams it to the first encoder layer 
+(Encoder Layer 01) through an \ac{AXI} Stream interface. The input data passes through a \ac{DEMUX} 
+that routes data to the appropriate processing block based on control signals from the overall control logic.
+
+\textbf{Encoder Path:}
+
+The input image flows through the four encoder layers. Each encoder layer do the encoding process
+as discuss in the encoder block section.
+
+\textbf{Bottleneck:}
+
+At the deepest point of the U-architecture, the Bottleneck layer operates on the most spatially compressed 
+but semantically richest feature representation. The bottleneck performs additional convolution operations 
+to further refine features before beginning the reconstruction process through the decoder path.
+
+\textbf{Decoder Path:}
+
+Feature maps flow through the four decoder layers in reverse spatial order, progressively reconstructing 
+high-resolution segmentation outputs. Each decoder layer do the encoding process as discussed in the decoder block section.
+
+The skip connections, indicated by the long arrows connecting each encoder to its corresponding decoder, 
+are crucial for U-Net's segmentation accuracy. These connections provide the high-resolution spatial 
+information which were lost during encoding, enabling precise boundary delineation in the final segmentation.
+
+\textbf{Output Path:}
+
+The final decoder layer (Decoder Layer 01) produces feature maps at the original input resolution. These 
+features pass through a \ac{MUX} controlled by the overall control logic and are written to \ac{DDR} 
+memory through the output \ac{DMA} controller. The segmentation results are then transferred back to the host 
+computer through the \ac{PCIe} interface for post-processing and visualization.
+
+
+\subsubsection{Memory Hierarchy and DDR Access}
+The system employs external \ac{DDR} memory as the primary storage for feature maps, kernel weights, and 
+intermediate results. This approach enables processing of arbitrarily large images and deep networks 
+without being constrained by on-chip \ac{BRAM} capacity. The memory access pattern is carefully optimized to 
+minimize latency and maximize bandwidth utilization.
+
+\textbf{Weight Storage:}
+
+All kernel weights for the encoder layers, bottleneck, and decoder layers are pre-loaded into \ac{DDR} memory 
+during initialization. The weights are organized sequentially in memory such that each layer's weights 
+occupy a contiguous address range. When a layer becomes active, the control unit initiates a burst \ac{DMA} 
+transfer to load that layer's weights into the processing block's on-chip weight buffer.
+
+\textbf{Feature Map Buffering:}
+
+Intermediate feature maps between layers are stored in \ac{DDR} memory. The output of each encoder layer is 
+written to \ac{DDR} before the next encoder begins processing. Similarly, decoder intermediate results are 
+buffered in \ac{DDR} between layers. This approach trades off some memory bandwidth for flexibility—the system 
+can support arbitrary network depths and feature map sizes without requiring massive on-chip buffers.
+
+\textbf{Skip Connection Storage:}
+
+Skip connection feature maps from each encoder layer are written to designated regions of \ac{DDR} memory. 
+These regions are sized to accommodate the full-resolution feature maps produced by each encoder stage. 
+The control unit maintains a mapping table tracking which \ac{DDR} address range corresponds to which 
+encoder-decoder skip connection pair, enabling efficient retrieval during decoder operation.
+
+\subsubsection{PCIe Interface and Host Communication}
+The \ac{PCIe} interface provides high-bandwidth communication between the host computer and the \ac{FPGA} accelerator. 
+Through this interface, the host can,
+
+\textbf{Configuration and Initialization:}
+
+Load kernel weights into \ac{DDR} memory before inference begins
+Configure control registers specifying network dimensions, channel counts, and memory addresses
+Set operational parameters such as batch size or tile dimensions
+
+\textbf{Data Transfer:}
+
+Transfer input \ac{MRI} images from host memory to \ac{FPGA} \ac{DDR} memory, retrieve segmentation results from \ac{FPGA}'s \ac{DDR} memory to host memory for visualization and 
+stream multiple images for batch processing scenarios.
+
+
+\textbf{Control and Monitoring:}
+
+Initiate inference operations by writing to control registers, monitor inference progress through status register reads, respond to completion interrupts generated by the accelerator, and
+read performance counters and diagnostic information for profiling and debugging.
+
+The \ac{PCIe} interface implementation ensures that host-accelerator communication does not become a bottleneck, 
+providing sufficient bandwidth to keep the processing pipeline supplied with input data and to retrieve 
+results at the rate they are produced.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/OverallControl-Overall_Control.drawio.png}
+        \end{center}
+        \caption{Overall Control Logic Block Diagram}
+        \label{fig:Overall Control Logic Block Diagram}
+\end{figure}
+
+\newpage
+\subsection{Unit Testing}
+The unit testings were carried out in order to check the functionality of each fundamental unit 
+inside the accelerator. Below Figure \ref{fig:unittestConv3x3}, \ref{fig:unittestEncoder}, \ref{fig:unittestDecoder} shows the block diagrams of hardware architectures used to test, 
+convolution module, encoder stages and decoder stages.
+
+\begin{figure}[H]
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/conv3x3_testing.png}
+        \end{center}
+        \caption{Unit Testing of the conv3x3 module}
+        \label{fig:unittestConv3x3}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/encode_test.png}
+        \end{center}
+        \caption{Unit Testing of the Encoder module}
+        \label{fig:unittestEncoder}
+\end{figure}
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/decode_test.png}
+        \end{center}
+        \caption{Unit Testing of the Decoder module}
+        \label{fig:unittestDecoder}
+\end{figure}
+\newpage
+\subsection{Overall Architecture}
+The overall architecture of the accelerator is shown in the Figure \ref{fig:OverallArchitecture}.
+\begin{figure}[H]
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/u_net.png}
+        \end{center}
+        \caption{Overall Architecture}
+        \label{fig:OverallArchitecture}
+\end{figure}
+
+\newpage
+\section{Hardware-Software Co-Design Strategy}
+
+Hardware-software co-design strategy involves the facilitating the communication between the hardware 
+and the software and the data movement between the programmable logic and \ac{CPU}. So, here it is 
+focused on implementing strategies to facilitating this communication and data movement. This includes 
+\ac{AXI} Memory Mapped to Stream data read controller, \ac{AXI} Stream to Memory Mapped data write 
+controller and a controller interface to facilitate setting up control signals and memory address 
+spaces for data read and write transactions. These modules were implemented in \ac{RTL} in order to 
+achieve the optimum performance compared to the \ac{HLS} methods. 
+
+And then, testing and validations 
+were carried out in hardware level in order to verify the correct operation of the digital system.
+In the context of data transactions inside the accelerator, streaming data approach (via \ac{AXI} Stream) 
+was chosen as it offers significant advantages over traditional memory-mapped designs which is ideal for 
+high-throughout and low-latency applications where the data is processed on-the-fly without waiting for 
+entire dataset to be fed in to the accelerator. This is ideal for a pipelined data processing system. 
+As, this enables pipelining and flows continuously in each and every clock cycle, it increases the 
+throughput reducing memory bottlenecks which slows down read/write transactions. As well as, streaming 
+interface facilitates interconnecting accelerator chaining though simple connections. For an example, in 
+this project, convolution followed by activation followed by max pooling through fever signals for hand 
+shaking between kernel modules (only ready and valid signal for hand shaking).
+
+
+\subsection{AXI Memory Mapped to Stream DMA Controller}
+The \ac{AXI} Memory Mapped to Stream \ac{DMA} Controller facilitates the data read functionality to the 
+accelerator module. From the software layer or the user side, the data is written to the \ac{RAM} which 
+needed to be fed in to the accelerator. The data is said to be Memory Mapped as it is written in the 
+address space of the memory. Then the controller is capable of extract this data from the memory and 
+stream data to the accelerator which inherits the advantages of streaming data approach. The operation 
+is shown in the Figure \ref{fig:AXI_MM2S}.
+
+The \ac{DMA} controller can be programmed from the software or the user application in order to instruct 
+where to read the data from the memory (address) and how many data bytes needed to be read. So, the user 
+can specify the read address and length of the data in bytes to be transferred. Controller divides data 
+in to burst transaction according to the bus width and the amount of data to be transferred. Each burst 
+transaction consists of a certain of amount of data bytes in terms of beats which depends upon the data 
+bus width and user defined maximum burst length. Burst transactions provides higher data throughput by 
+providing more data per address phase keeping bus busy and efficient, reduced latency by reducing the 
+overhead of address and control phases over multiple data beats and supports the pipelined data flow 
+inside the accelerator which is ideal for high-performance designs.
+
+This basic building unit inside this \ac{AXI} Memory Mapped to Stream \ac{DMA} controller is counters, which 
+is a fundamental design in digital system design. After configuring the controller by providing address 
+and the data length, controller calculates the number of bursts and beats per burst to be issued. Then 
+counters keep track of these items and accomplish the data transaction.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/AXI_MM2S.jpg}
+        \end{center}
+        \caption{Block diagram of the AXI MM2S DMA Controller}
+        \label{fig:AXI_MM2S}
+\end{figure}
+
+\subsection{AXI Stream to Memory Mapped DMA Controller}
+The {AXI} Stream to Memory Mapped DMA Controller facilitates the data write functionality to the 
+accelerator module whose operation is almost same as the read DMA controller. This design acknowledges 
+the incoming stream data from the accelerator and write it back to the \ac{RAM}. Then the user 
+application can extract the data from the memory after processing. The basic operation is shown in the 
+Figure \ref{fig:AXI_S2MM}.
+The address where the data to be written can be specified with the data length in bytes. Same as in the 
+read module, the transactions are divided into bursts which enables previously mentioned advantages like 
+higher data throughputs, reduced latencies and improved bus utilization.
+Same as the read \ac{DMA} controller, counters play the major role by keep tracking the number of ongoing 
+transactions in terms of bursts and beats per burst while keeping touch on hand shake signals along with 
+the transaction completion signals. One of the major differences is module keeps track of a write 
+complete or done response from the memory side in order to ensure the correct completion of the 
+transaction as write transactions are crucial.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/AXI_S2MM.jpg}
+        \end{center}
+        \caption{Block diagram of the AXI S2MM DMA Controller}
+        \label{fig:AXI_S2MM}
+\end{figure}
+
+\subsection{AXI Lite Control Interface}
+The \ac{AXI} Lite Control Interface facilitates the control of the accelerator from the software through 
+user application. This interface basically indicates the accelerator when to start the data processing, 
+data read memory addresses, data write memory addresses and user or the software layer can be alerted 
+when the data processing is completed. Register map has been incorporated as shown in the Figure 
+\ref{fig:control_interface} to facilitate above functionalities which can be accessed from the software 
+layer.
+The hardware logic is as simple as a simple sequential logic incorporated with multiplexers to address 
+registers according to the user requirement. This facilitates simplified software development connecting
+hardware and software together enabling fine-grained control over hardware as well as monitoring the data 
+processing.
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=5in]{Images/Chapter 2/Control_Interface.jpg}
+        \end{center}
+        \caption{Register map of the AXI Lite Control Interface}
+        \label{fig:control_interface}
+\end{figure}
+
+\section{PCIe Link Establishment}
+To validate the practical performance and functionality of the designed system, a physical hardware 
+implementation and testing phase is needed. For this purpose, the Xilinx (now AMD) Kintex-7 KC705 
+evaluation board was selected as the target hardware platform shown in the Figure \ref{fig:board}. The board was integrated with a host 
+computer by interfacing it through a \ac{PCIe} slot. The complete hardware configuration of the system 
+is illustrated in Figure \ref{fig:machine}. To create a compatible software environment for development 
+board, the Linux operating system was installed on the host PC. Then using linux 
+commands the identification of the development board as a pcie device by the operating system of the 
+host was verified.
+
+The next phase involved a quantitative validation of the data transfer capabilities and integrity of 
+the \ac{PCIe} link. For this purpose, the official Xilinx \ac{TRD} was utilized, which provides a 
+pre-verified system comprising a hardware bitstream and corresponding host software, designed 
+specifically to benchmark high-performance \ac{DMA} operations.
+
+
+\begin{figure}
+        \centering
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/board.png}
+        \end{center}
+        \caption{Xilinx Kintex-7 KC705 Eevaluation Board}
+        \label{fig:board}
+\end{figure}
+
+
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/machine.png}
+        \end{center}
+        \caption{Hardware Set-up where development board connected to host pc}
+        \label{fig:machine}
+\end{figure}
+
+
+
+The Vivado block 
+design for the \ac{PCIe} link establishment and testing is shown in the figure. The host \ac{PC} can program 
+the \ac{DMA}/Bridge Subsystem for \ac{PCIe} link via the software where it can specify the base data addresses 
+on the \ac{FPGA} \ac{DDR} space and the amount of data to be transferred between the host and \ac{FPGA}. In the 
+software application, kernel level drivers written in C language were used in order to facilitate 
+the programming of the \ac{DMA} controller. The \ac{DMA} controller facilitates two interfaces which is ideal 
+for the proposed architecture where it has an \ac{AXI} Full interface which supports burst transactions 
+where chunks of data can be transferred at a time. And an \ac{AXI} Lite interface which is ideal for the 
+register space configuration of the control unit of the accelerator. The \ac{MIG} block inside the block 
+diagram acts as the interface between the hardware \ac{DDR} memory and the 
+user logic inside the \ac{FPGA} fabric. The connection was tested with the help of a virtual traffic 
+generator inside the \ac{FPGA} fabric
+
+\begin{figure}
+        \begin{center}
+                \includegraphics[width=6in]{Images/Chapter 2/mig7.png}
+        \end{center}
+        \caption{The block diagram of the \ac{PCIe} link establishment}
+        \label{fig:mig_pcie}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% END OF FILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
